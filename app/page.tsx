@@ -71,11 +71,8 @@ export default function HomePage() {
             <ol className="steps">
               {STEPS.map((s, i) => (
                 <li className="step" key={s.title}>
-                  <span className="step__num" aria-hidden="true">
+                  <span className="step__number" aria-hidden="true">
                     {i + 1}
-                  </span>
-                  <span className="step__icon">
-                    <s.icon />
                   </span>
                   <h3>{s.title}</h3>
                   <p>{s.body}</p>

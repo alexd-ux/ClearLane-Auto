@@ -454,8 +454,8 @@ export function DetailsWizard() {
           <Field id={`${uid}-email`} label="Email" error={error.email}>
             <input id={`${uid}-email`} type="email" className={`input input--text${error.email ? " input--error" : ""}`} autoComplete="email" inputMode="email" value={answers.email ?? ""} onChange={(e) => update({ email: e.target.value })} aria-invalid={!!error.email} aria-describedby={describedBy(`${uid}-email`, undefined, error.email)} disabled={submitting} />
           </Field>
-          <Field id={`${uid}-phone`} label="Phone" optional hint="Only if you’d like a call back." error={error.phone}>
-            <input id={`${uid}-phone`} type="tel" className={`input input--text${error.phone ? " input--error" : ""}`} autoComplete="tel-national" inputMode="tel" value={answers.phone ?? ""} onChange={(e) => update({ phone: e.target.value })} aria-invalid={!!error.phone} aria-describedby={describedBy(`${uid}-phone`, "hint", error.phone)} disabled={submitting} />
+          <Field id={`${uid}-phone`} label="Phone" optional error={error.phone}>
+            <input id={`${uid}-phone`} type="tel" className={`input input--text${error.phone ? " input--error" : ""}`} autoComplete="tel-national" inputMode="tel" value={answers.phone ?? ""} onChange={(e) => update({ phone: e.target.value })} aria-invalid={!!error.phone} aria-describedby={describedBy(`${uid}-phone`, undefined, error.phone)} disabled={submitting} />
           </Field>
           <div className="field field--full">
             <label className={`check${error.consent ? " check--error" : ""}`}>
