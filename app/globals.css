@@ -2574,3 +2574,19 @@ ol {
   text-shadow: 0 1px 1px rgba(6, 80, 78, 0.35);
   box-shadow: var(--teal-glow);
 }
+
+/* Coverage level pie (replaces signal-style bars) */
+.pie {
+  flex: none;
+}
+.pie__bg {
+  fill: var(--mint);
+}
+.pie__fill {
+  fill: var(--teal);
+}
+.pie__ring {
+  fill: none;
+  stroke: var(--teal);
+  stroke-width: 1.5;
+}

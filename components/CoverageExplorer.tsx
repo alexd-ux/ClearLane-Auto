@@ -8,6 +8,26 @@ import { Icons } from "./Illustrations";
  * Tabs pattern (WAI-ARIA): arrow keys move between options, Home/End jump,
  * the selected option is marked with aria-selected and a visible checked style.
  */
+/** Pie that fills a third, two thirds or all the way: how much of the picture each example covers. */
+function ProtectionPie({ level }: { level: 1 | 2 | 3 }) {
+  const r = 10;
+  const angle = (level / 3) * 2 * Math.PI;
+  const x = 12 + r * Math.sin(angle);
+  const y = 12 - r * Math.cos(angle);
+  const large = level / 3 > 0.5 ? 1 : 0;
+  return (
+    <svg className="pie" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+      <circle cx="12" cy="12" r={r} className="pie__bg" />
+      {level === 3 ? (
+        <circle cx="12" cy="12" r={r} className="pie__fill" />
+      ) : (
+        <path d={`M12 12 L12 2 A${r} ${r} 0 ${large} 1 ${x.toFixed(2)} ${y.toFixed(2)} Z`} className="pie__fill" />
+      )}
+      <circle cx="12" cy="12" r={r} className="pie__ring" />
+    </svg>
+  );
+}
+
 export function CoverageExplorer() {
   const [selected, setSelected] = useState(1);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -54,11 +74,7 @@ export function CoverageExplorer() {
                 <span className="explorer__tagline">{c.tagline}</span>
               </span>
               <span className="visually-hidden">Protection level {c.protection} of 3</span>
-              <span className="meter" aria-hidden="true">
-                {[1, 2, 3].map((n) => (
-                  <span key={n} className={`meter__bar${n <= c.protection ? " is-on" : ""}`} />
-                ))}
-              </span>
+              <ProtectionPie level={c.protection} />
             </button>
           );
         })}
