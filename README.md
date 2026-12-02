@@ -150,13 +150,23 @@ variation, randomised per visitor and held for a pre-set sample size (calculated
 detectable effect) instead of stopping when results look good. Segment by device, since most of the effect is expected on mobile.
 Watch the funnel steps (visit → age_selected → comparison_started) to see where the lift comes from.
 
+**Next test idea (not built): email verification before results.** Borrowed from Corgi's sign-in step: after the
+contact step, send a 6-digit code to the email address and ask for it before showing the comparison.
+- *Friction it addresses:* bots, typos and fake emails reaching insurers or agents as junk leads.
+- *Expected effect:* fewer but better leads. The completion rate (`details_completed ÷ comparison_started`) will
+  likely drop, so the test only wins if lead acceptance by insurers or agents rises enough to offset it.
+- *How to test:* 50/50 split of visitors who reach the contact step. The primary metric is accepted leads per
+  comparison started, with completion rate as the guardrail. It needs a real email service, so it can't run in this
+  mock build.
+
 **Downstream quality metric:** the share of started comparisons that go on to a **completed quote request with an
 insurer** (or a referral accepted). This guards against a variation that only produces more low-intent starts. In
 this build, the closest measurable proxy is `details_completed ÷ comparison_started`.
 
 ## Task 2: Reference choices
 
-Both ideas below come from Lemonade, adapted to ClearLane's own colours, wordmark and copy:
+The two built ideas below come from Lemonade, adapted to ClearLane's own colours, wordmark and copy. A third idea,
+from Corgi, is proposed as a test only (see the note below and the Task 1 section):
 
 1. **One question at a time, with big friendly answer buttons** (Lemonade's conversational sign-up). ClearLane's
    audience is 35–65 and may find insurance confusing. One question per screen with large tap targets lowers the
@@ -168,8 +178,9 @@ Both ideas below come from Lemonade, adapted to ClearLane's own colours, wordmar
 
 **A note on the references.** Lemonade and Corgi sell insurance, so most of their persuasion (coverage promises,
 "covered in seconds", price guarantees, ratings, claims stories) is about the policy itself. ClearLane sells a free
-comparison tool and can't make those claims, so only interaction and presentation patterns carried over. Nothing
-specific was taken from Corgi beyond the general direction of a warm, approachable insurance brand.
+comparison tool and can't make those claims, so only interaction and presentation patterns carried over. From Corgi,
+the email verification step is proposed as a lead-quality test in the Task 1 section rather than built, because it
+needs a real email service and trades completion for lead quality.
 
 **How the homepage and landing page differ:** the landing page serves visitors who already clicked an ad with a single
 intent, so it puts the form first, shows example prices by age, and keeps every section pointed back to the form. It
