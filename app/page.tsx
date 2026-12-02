@@ -22,11 +22,12 @@ const STEPS = [
   { icon: Icons.choose, title: "Choose what fits", body: "Take your time. If something fits, you buy directly from the insurer. If not, nothing changes." },
 ];
 
+// "Why compare?" angles: all about the act of comparing, never about a policy or savings promise.
 const REASONS = [
-  { icon: Icons.scale, title: "Insurers price differently", body: "Each insurer weighs factors like age, vehicle and location in its own way, so the same driver can see different prices." },
-  { icon: Icons.refresh, title: "Your life changes", body: "A move, a new car, or a change in who drives can all affect which options make sense for you." },
-  { icon: Icons.shield, title: "Coverage isn’t one-size-fits-all", body: "Comparing helps you check you’re not paying for protection you don’t need, or missing protection you do." },
-  { icon: Icons.clock, title: "Renewal is a natural checkpoint", body: "Your renewal notice is a good moment to look around before your policy rolls over automatically." },
+  { icon: Icons.refresh, title: "Your rate drifts even when you don’t", body: "Insurers update their rates over time. A price that was competitive when you signed up may not be now, and renewal notices rarely say so." },
+  { icon: Icons.clock, title: "Life changes move the number", body: "A move, a new car, a shorter commute, a birthday or a new driver can each change which option fits you best." },
+  { icon: Icons.shield, title: "Discounts aren’t automatic", body: "Bundling, safe-driving, low-mileage and paid-in-full discounts often depend on asking. Comparing shows you what to ask about." },
+  { icon: Icons.scale, title: "Answer once, compare more", body: "Answer a few questions once instead of filling in the same form on several different sites." },
 ];
 
 export default function HomePage() {
@@ -101,8 +102,12 @@ export default function HomePage() {
           <div className="container">
             <p className="eyebrow">Why compare?</p>
             <h2 className="section-title" id="why-heading">
-              Good reasons to look around
+              Same driver, same car, different prices.
             </h2>
+            <p className="section-intro">
+              Each insurer weighs things like age, vehicle and location in its own way, so a single quote can’t tell you
+              what you could be paying. Good reasons to look around:
+            </p>
             <ul className="reasons">
               {REASONS.map((r) => (
                 <li key={r.title} className="reason">

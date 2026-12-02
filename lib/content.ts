@@ -35,6 +35,14 @@ export interface Faq {
 
 export const LANDING_FAQS: Faq[] = [
   {
+    q: "How long does it take?",
+    a: "About 2 minutes. You start with your age range and ZIP code, then answer a few quick questions about your car, your current coverage and your contact details.",
+  },
+  {
+    q: "What happens to my information?",
+    a: "Your answers are used to put your comparison together. They’re only shared with insurers or licensed agents if you agree on the last step, and you’re never required to buy anything. See our Privacy policy for details.",
+  },
+  {
     q: "Why do you ask for my age range?",
     a: "Age is one of several factors insurers commonly consider when pricing auto coverage. Choosing a range, rather than a birth date, lets us point you toward relevant options without asking for more than we need at this step.",
   },
@@ -57,17 +65,17 @@ export const LANDING_FAQS: Faq[] = [
 ];
 
 export const HOME_FAQS: Faq[] = [
-  LANDING_FAQS[3],
+  LANDING_FAQS[5],
   {
     q: "How does ClearLane make money?",
     a: "Like many comparison services, ClearLane may receive a referral fee from an insurer or agent when you connect with them. That fee doesn’t change the price you’re quoted.",
   },
-  LANDING_FAQS[2],
+  LANDING_FAQS[4],
   {
     q: "What information will I need?",
     a: "To start, just your age range and ZIP code. If you continue with an insurer, they’ll typically ask about your vehicle, driving history and the coverage you want.",
   },
-  LANDING_FAQS[4],
+  LANDING_FAQS[6],
 ];
 
 export interface CoverageExample {

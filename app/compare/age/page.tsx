@@ -136,7 +136,7 @@ export default function CampaignLandingPage() {
         <section className="section" aria-labelledby="faq-heading">
           <div className="container narrow">
             <h2 className="section-title" id="faq-heading">
-              Questions, answered
+              Straight answers before you start
             </h2>
             <Accordion items={LANDING_FAQS} />
           </div>

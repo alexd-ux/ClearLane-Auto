@@ -7,6 +7,7 @@ exported as a fully static site.
 > ClearLane Auto is a fictional brand created for this exercise. No real data is sent anywhere.
 
 **Live preview:** https://alexd-ux.github.io/ClearLane-Auto/
+**Changelog:** every revision, with what it optimizes and why, is in [CHANGELOG.md](CHANGELOG.md).
 
 ## Setup and run
 
