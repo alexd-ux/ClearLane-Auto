@@ -56,7 +56,7 @@ export default function HomePage() {
                     See how it works
                   </a>
                 </div>
-                <p className="photo-hero__note">Free to use. We’re a comparison service, not an insurer.</p>
+                <p className="photo-hero__note">Compare options in about 2 minutes. Free to use. We’re a comparison service, not an insurer.</p>
               </div>
             </div>
           </div>

@@ -47,7 +47,7 @@ export default function CampaignLandingPage() {
               </p>
               <ul className="checklist">
                 <li>
-                  <Icons.check /> Two quick steps to start
+                  <Icons.check /> About 2 minutes, start to finish
                 </li>
                 <li>
                   <Icons.check /> Plain-language explanations, no jargon
@@ -138,7 +138,7 @@ export default function CampaignLandingPage() {
             <div className="cta-band cta-band--photo">
               <Photo name="cta-landing" alt="" decorative sizes="(min-width: 1200px) 1150px, 100vw" brief="road ahead" className="cta-band__photo" />
               <h2 id="final-heading">Ready when you are.</h2>
-              <p>Pick your age range to start. It takes about a minute.</p>
+              <p>Pick your age range to start. It takes about 2 minutes.</p>
               <a href="#start" className="btn btn--primary btn--lg">
                 Compare my options
               </a>

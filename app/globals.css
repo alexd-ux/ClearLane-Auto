@@ -2655,3 +2655,19 @@ ol {
   vertical-align: -3px;
   margin-right: 4px;
 }
+
+/* Time-to-value chip on the first form step */
+.time-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 var(--s3);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--navy-2);
+}
+.time-chip svg {
+  width: 18px;
+  height: 18px;
+  color: var(--teal);
+}

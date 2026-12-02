@@ -156,14 +156,20 @@ this build, the closest measurable proxy is `details_completed ÷ comparison_sta
 
 ## Task 2: Reference choices
 
-Two ideas adapted from the approachable-insurance references (adapted to ClearLane's own colours, wordmark and copy):
+Both ideas below come from Lemonade, adapted to ClearLane's own colours, wordmark and copy:
 
-1. **One question at a time, with big friendly answer buttons** (the conversational sign-up style Lemonade is known
-   for). ClearLane's audience is 35–65 and may find insurance confusing. One question per step with large tap targets
-   lowers the reading and dexterity load and makes progress feel quick.
-2. **"What's covered / what's not" in plain words with clear check and cross marks** (the plain-language coverage
-   explanations both brands use). In the coverage explorer, each example lists what it typically pays for, what it
-   usually doesn't, who often considers it, and the trade-off. This builds understanding without pretending to be a quote.
+1. **One question at a time, with big friendly answer buttons** (Lemonade's conversational sign-up). ClearLane's
+   audience is 35–65 and may find insurance confusing. One question per screen with large tap targets lowers the
+   reading and dexterity load and makes progress feel quick.
+2. **A concrete time-to-value promise** (Lemonade leads with how fast you can be covered). ClearLane doesn't sell
+   coverage, so the promise is about the comparison instead: "Compare options in about 2 minutes", shown on the first
+   form step, in the landing hero and the final call to action, and under the homepage hero buttons. The number comes
+   from the actual flow: 9 short screens (age, ZIP, year, make, model, insured now, record, home, contact).
+
+**A note on the references.** Lemonade and Corgi sell insurance, so most of their persuasion (coverage promises,
+"covered in seconds", price guarantees, ratings, claims stories) is about the policy itself. ClearLane sells a free
+comparison tool and can't make those claims, so only interaction and presentation patterns carried over. Nothing
+specific was taken from Corgi beyond the general direction of a warm, approachable insurance brand.
 
 **How the homepage and landing page differ:** the landing page serves visitors who already clicked an ad with a single
 intent, so it puts the form first, shows example prices by age, and keeps every section pointed back to the form. It

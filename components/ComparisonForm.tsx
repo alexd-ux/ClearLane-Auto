@@ -164,6 +164,9 @@ export function ComparisonForm() {
           <h2 className="form-card__title" id={ids.age} ref={ageHeadingRef} tabIndex={-1}>
             What’s your age range?
           </h2>
+          <p className="time-chip">
+            <Icons.clock /> Compare options in about 2 minutes
+          </p>
           <p className="form-card__price">
             Illustrative example: from <strong>${LOWEST_EXAMPLE_RATE}/mo</strong>
             <a href="#example-rates" className="form-card__asterisk" aria-label="About these illustrative example rates">
