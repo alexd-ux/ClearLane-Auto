@@ -170,17 +170,21 @@ Photos go through a small build step because a static export can't use Next.js's
    (phones download small files), width/height (no layout jump), eager loading for heroes and lazy loading for the rest.
    A slot with no photo shows a branded placeholder.
 
-| Slot | Where | Current photo | Sizes made |
-| --- | --- | --- | --- |
-| `landing-hero` | Landing page, behind the form (decorative, empty alt) | Aerial mountain road with car | 768–1920 px, 16:9 |
-| `home-hero` | Homepage hero | Convertible on a tree-lined road at sunset | 640–1280 px, 4:3 |
-| `article-hero` | Article top | View from a car window toward the coast | 768–1920 px, 16:7 |
-| `card-rate-factors` | Resource card 1 | Aerial straight forest road | 480, 800 px, 16:9 |
-| `card-deductibles` | Resource card 2 | Waterfront road at sunset | 480, 800 px, 16:9 |
-| `card-shopping-around` | Resource card 3 | Car at a bend in a country road | 480, 800 px, 16:9 |
+Hero photos use **art direction**: a wide desktop crop where the text sits on a flat, quiet part of the picture, and
+a separate mobile crop focused on the people, shown as a band that fades into a flat navy panel holding the text.
+Crops are set by a focal point per slot in the script.
 
-The 30 optimised files (WebP and JPEG) total about 3 MB, against roughly 108 MB of originals; a visitor downloads one size of one format per photo, typically 30–200 KB each. Every non-decorative photo has alt text
-describing what it shows.
+| Slot | Where | Photo | Desktop text sits on | Mobile |
+| --- | --- | --- | --- | --- |
+| `home-hero` | Homepage, full-bleed | Couple in their 40s loading an SUV | The white tailgate, left | Crop on the couple |
+| `article-hero` | Article, full-bleed | Couple driving with the window down | The dark car interior, bottom left | Crop on the faces |
+| `landing-hero` | Landing page, behind the form (decorative, empty alt) | Aerial mountain road | Forest under a near-solid navy scrim (no flat area in this photo) | Short band of the road |
+| `card-rate-factors` | Resource card 1 | Aerial straight forest road | | |
+| `card-deductibles` | Resource card 2 | Waterfront road at sunset | | |
+| `card-shopping-around` | Resource card 3 | Couple in their 50s by their car | | |
+
+Optimised output is about 4.8 MB across all sizes and both formats, from roughly 150 MB of originals. A visitor
+downloads one size of one format per photo, typically 30–300 KB each. Every non-decorative photo has alt text.
 
 ## Verification notes
 

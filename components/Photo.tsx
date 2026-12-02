@@ -7,6 +7,7 @@ import path from "node:path";
  * Photos are pre-optimised by `npm run images` (scripts/optimize-images.mjs) into
  * public/images/<name>-<width>.webp/.jpg plus a manifest. This component reads that
  * manifest at build time and renders a <picture> with:
+ *   - an optional separate mobile crop (art direction) served below 900px wide
  *   - WebP and JPEG sources at several widths (srcset), so the browser picks the smallest good file
  *   - `sizes` describing how wide the slot is on screen
  *   - width/height so the page doesn't jump while images load
@@ -14,12 +15,17 @@ import path from "node:path";
  * If a slot has no photo yet, a branded placeholder keeps the layout and names the shot.
  */
 
-interface ManifestEntry {
-  ratio: string;
+interface Rendition {
   widths: number[];
   width: number;
   height: number;
 }
+interface ManifestEntry extends Rendition {
+  /** Separate crop served below 900px wide (art direction). */
+  mobile?: Rendition;
+}
+
+const MOBILE_QUERY = "(max-width: 899px)";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
@@ -62,18 +68,25 @@ export function Photo({ name, alt, brief, sizes = "100vw", className = "", prior
     );
   }
 
-  const src = (w: number, ext: string) => `${basePath}/images/${name}-${w}.${ext}`;
-  const srcSet = (ext: string) => entry.widths.map((w) => `${src(w, ext)} ${w}w`).join(", ");
+  const src = (file: string, w: number, ext: string) => `${basePath}/images/${file}-${w}.${ext}`;
+  const srcSet = (file: string, r: Rendition, ext: string) => r.widths.map((w) => `${src(file, w, ext)} ${w}w`).join(", ");
   const fallback = entry.widths[Math.min(1, entry.widths.length - 1)];
+  const mobile = entry.mobile;
 
   return (
     <picture className={`photo-frame ${className}`}>
-      <source type="image/webp" srcSet={srcSet("webp")} sizes={sizes} />
+      {mobile && (
+        <>
+          <source media={MOBILE_QUERY} type="image/webp" srcSet={srcSet(`${name}-mobile`, mobile, "webp")} sizes="100vw" />
+          <source media={MOBILE_QUERY} type="image/jpeg" srcSet={srcSet(`${name}-mobile`, mobile, "jpg")} sizes="100vw" />
+        </>
+      )}
+      <source type="image/webp" srcSet={srcSet(name, entry, "webp")} sizes={sizes} />
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         className="photo"
-        src={src(fallback, "jpg")}
-        srcSet={srcSet("jpg")}
+        src={src(name, fallback, "jpg")}
+        srcSet={srcSet(name, entry, "jpg")}
         sizes={sizes}
         width={entry.width}
         height={entry.height}

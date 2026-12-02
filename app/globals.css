@@ -612,7 +612,8 @@ ol {
     padding: var(--s8) 0 var(--s9);
   }
   .lp-hero::before {
-    background: linear-gradient(90deg, rgba(20, 33, 61, 0.85) 0%, rgba(20, 33, 61, 0.6) 50%, rgba(20, 33, 61, 0.15) 100%);
+    /* The aerial forest has no flat area, so the scrim is near-solid behind the text and lifts toward the form. */
+    background: linear-gradient(90deg, rgba(20, 33, 61, 0.93) 0%, rgba(20, 33, 61, 0.82) 45%, rgba(20, 33, 61, 0.35) 70%, rgba(20, 33, 61, 0.2) 100%);
   }
   .lp-hero__grid {
     grid-template-columns: 1fr 470px;
@@ -1728,4 +1729,177 @@ ol {
 }
 .prose ul li::marker {
   color: var(--teal-bright);
+}
+
+/* ---------- Full-bleed photo heroes (homepage + article) ----------
+   Desktop: the photo fills the section and text sits over its flat, quiet side
+   (the white tailgate on the homepage, the car door on the article) under a navy scrim.
+   Mobile: a separate crop focused on the people sits on top as a band that fades
+   into a flat navy panel, so text never sits on a busy part of the image. */
+.photo-hero {
+  position: relative;
+  isolation: isolate;
+  background: var(--navy);
+  color: #fff;
+  overflow: hidden;
+}
+.photo-hero__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  max-height: 340px;
+  width: 100%;
+}
+.photo-hero__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 33, 61, 0) 55%, var(--navy) 100%);
+}
+.photo-hero__media .photo {
+  object-fit: cover;
+  object-position: center 30%;
+}
+.photo-hero__body {
+  position: relative;
+  padding: var(--s3) 0 var(--s7);
+  margin-top: -40px;
+}
+.photo-hero__copy {
+  max-width: 600px;
+}
+.photo-hero .display {
+  color: #fff;
+}
+.photo-hero .lead {
+  color: #e8eef8;
+}
+.photo-hero__note {
+  font-size: 14px;
+  color: #c9d3e6;
+  margin: 0;
+}
+.photo-hero .breadcrumb,
+.photo-hero .breadcrumb a,
+.photo-hero .byline {
+  color: #c9d3e6;
+}
+.photo-hero .breadcrumb a:hover {
+  color: #fff;
+}
+.photo-hero a:focus-visible,
+.photo-hero .btn:focus-visible {
+  box-shadow: 0 0 0 3px var(--navy), 0 0 0 6px #fff;
+}
+.btn--outline-light {
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.85);
+}
+.btn--outline-light:hover {
+  background: #fff;
+  color: var(--navy);
+}
+
+@media (min-width: 900px) {
+  .photo-hero {
+    display: flex;
+    min-height: min(78vh, 720px);
+  }
+  .photo-hero__media {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+    max-height: none;
+    height: 100%;
+    z-index: -2;
+  }
+  .photo-hero__media .photo {
+    object-position: center;
+  }
+  .photo-hero__media::after {
+    display: none;
+  }
+  .photo-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  .photo-hero__body {
+    margin-top: 0;
+    width: 100%;
+    display: flex;
+  }
+  .photo-hero__body > .container {
+    display: flex;
+  }
+
+  /* Homepage: text left over the white tailgate, couple clear on the right. */
+  .photo-hero--home::before {
+    background: linear-gradient(90deg, rgba(20, 33, 61, 0.88) 0%, rgba(20, 33, 61, 0.7) 38%, rgba(20, 33, 61, 0.1) 62%, rgba(20, 33, 61, 0) 100%);
+  }
+  .photo-hero--home .photo-hero__body {
+    align-items: center;
+    padding: var(--s8) 0;
+  }
+  .photo-hero--home .photo-hero__body > .container {
+    align-items: center;
+  }
+  .photo-hero--home .photo-hero__copy {
+    max-width: 540px;
+  }
+
+  /* Article: text bottom-left over the flat car door, faces stay in the upper middle. */
+  .photo-hero--article {
+    min-height: min(72vh, 640px);
+  }
+  .photo-hero--article::before {
+    background: linear-gradient(0deg, rgba(20, 33, 61, 0.92) 0%, rgba(20, 33, 61, 0.7) 32%, rgba(20, 33, 61, 0) 62%),
+      linear-gradient(90deg, rgba(20, 33, 61, 0.55) 0%, rgba(20, 33, 61, 0) 55%);
+  }
+  .photo-hero--article .photo-hero__body {
+    align-items: flex-end;
+    padding: var(--s8) 0 var(--s7);
+  }
+  .photo-hero--article .photo-hero__body > .container {
+    align-items: flex-end;
+  }
+  .photo-hero--article .photo-hero__copy {
+    max-width: 600px; /* stays over the dark interior, left of the faces */
+  }
+}
+
+/* Article body starts right after the hero. */
+.photo-hero--article + .article__layout {
+  padding-top: var(--s7);
+}
+
+/* Landing hero on phones: the same band-then-panel pattern, kept short so the form stays high. */
+@media (max-width: 899px) {
+  .lp-hero {
+    padding-top: 0;
+    background: var(--navy);
+  }
+  .lp-hero__photo {
+    position: relative;
+    inset: auto;
+    z-index: 0;
+    height: 180px;
+  }
+  .lp-hero::before {
+    z-index: 1;
+    height: 180px;
+    background: linear-gradient(180deg, rgba(20, 33, 61, 0) 40%, var(--navy) 100%);
+  }
+  .lp-hero__grid {
+    position: relative;
+    z-index: 2;
+    margin-top: -36px;
+  }
+}
+
+@media (max-width: 420px) {
+  .form-card__price {
+    font-size: 15px;
+  }
 }

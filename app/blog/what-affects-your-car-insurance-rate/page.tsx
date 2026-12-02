@@ -42,25 +42,31 @@ export default function ArticlePage() {
       <SiteHeader />
       <main id="main">
         <article className="article">
-          <header className="article__header container">
-            <nav aria-label="Breadcrumb" className="breadcrumb">
-              <Link href={ROUTES.home}>Home</Link> <span aria-hidden="true">/</span> <span>Learn</span>
-            </nav>
-            <p className="eyebrow">Rates · 4 min read</p>
-            <h1 className="display display--article">What affects your car insurance rate?</h1>
-            <p className="lead">
-              Two drivers on the same street can pay very different amounts for car insurance. Here’s a plain-language look
-              at the factors insurers commonly consider, and which ones are within your control.
-            </p>
-            <p className="byline">By the ClearLane editorial team · Updated December 2026</p>
+          <header className="photo-hero photo-hero--article">
             <Photo
               name="article-hero"
-              alt="View from a car window of a road winding toward the sea"
-              sizes="(min-width: 1200px) 1150px, 100vw"
-              brief="hands on a steering wheel, road ahead through the windshield (wide)"
-              className="article__hero"
+              alt="A smiling couple driving with the window down on a sunny day"
+              sizes="100vw"
+              brief="driver at the wheel, road ahead"
+              className="photo-hero__media"
               priority
             />
+            <div className="photo-hero__body">
+              <div className="container">
+                <div className="photo-hero__copy">
+                  <nav aria-label="Breadcrumb" className="breadcrumb">
+                    <Link href={ROUTES.home}>Home</Link> <span aria-hidden="true">/</span> <span>Learn</span>
+                  </nav>
+                  <p className="eyebrow eyebrow--light">Rates · 4 min read</p>
+                  <h1 className="display display--article">What affects your car insurance rate?</h1>
+                  <p className="lead">
+                    Two drivers on the same street can pay very different amounts for car insurance. Here’s a plain-language
+                    look at the factors insurers commonly consider, and which ones are within your control.
+                  </p>
+                  <p className="byline">By the ClearLane editorial team · Updated December 2026</p>
+                </div>
+              </div>
+            </div>
           </header>
 
           <div className="container article__layout">

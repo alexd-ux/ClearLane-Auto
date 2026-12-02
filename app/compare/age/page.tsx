@@ -33,6 +33,7 @@ export default function CampaignLandingPage() {
             alt=""
             decorative
             priority
+            sizes="100vw"
             brief="open highway through scenery, car in the distance (wide, landscape)"
             className="lp-hero__photo"
           />

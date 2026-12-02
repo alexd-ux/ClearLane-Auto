@@ -33,32 +33,32 @@ export default function HomePage() {
     <>
       <SiteHeader />
       <main id="main">
-        <section className="hero">
-          <div className="container hero__grid">
-            <div className="hero__copy">
-              <p className="eyebrow">Auto insurance, explained</p>
-              <h1 className="display">A clearer road to your next policy.</h1>
-              <p className="lead">
-                Car insurance shopping can feel like a maze. ClearLane lays your options out in plain language, so you can
-                compare with confidence and choose what fits.
-              </p>
-              <div className="hero__actions">
-                <CompareLink className="btn btn--primary btn--lg">Compare my options</CompareLink>
-                <a href="#how-it-works" className="btn btn--ghost btn--lg">
-                  See how it works
-                </a>
+        <section className="photo-hero photo-hero--home">
+          <Photo
+            name="home-hero"
+            alt="A smiling couple in their forties loading bags into their SUV before a road trip"
+            sizes="100vw"
+            brief="relaxed driver aged 35–65 smiling in or beside their car, natural light"
+            className="photo-hero__media"
+            priority
+          />
+          <div className="photo-hero__body">
+            <div className="container">
+              <div className="photo-hero__copy">
+                <p className="eyebrow eyebrow--light">Auto insurance, explained</p>
+                <h1 className="display">A clearer road to your next policy.</h1>
+                <p className="lead">
+                  Car insurance shopping can feel like a maze. ClearLane lays your options out in plain language, so you
+                  can compare with confidence and choose what fits.
+                </p>
+                <div className="hero__actions">
+                  <CompareLink className="btn btn--primary btn--lg">Compare my options</CompareLink>
+                  <a href="#how-it-works" className="btn btn--outline-light btn--lg">
+                    See how it works
+                  </a>
+                </div>
+                <p className="photo-hero__note">Free to use. We’re a comparison service, not an insurer.</p>
               </div>
-              <p className="fine-print">Free to use. We’re a comparison service, not an insurer.</p>
-            </div>
-            <div className="hero__art">
-              <Photo
-                name="home-hero"
-                alt="A convertible driving down a tree-lined road toward the sunset"
-                sizes="(min-width: 900px) 50vw, 100vw"
-                brief="relaxed driver aged 35–65 smiling in or beside their car, natural light"
-                className="hero__photo"
-                priority
-              />
             </div>
           </div>
         </section>

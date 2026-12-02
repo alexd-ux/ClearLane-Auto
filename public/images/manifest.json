@@ -1,59 +1,77 @@
 {
   "landing-hero": {
-    "ratio": "16 / 9",
     "widths": [
-      768,
       1280,
-      1920
+      1920,
+      2560
     ],
-    "height": 1080,
-    "width": 1920
+    "width": 2560,
+    "height": 1280,
+    "mobile": {
+      "widths": [
+        640,
+        960
+      ],
+      "width": 960,
+      "height": 720
+    }
   },
   "home-hero": {
-    "ratio": "4 / 3",
     "widths": [
-      640,
-      960,
-      1280
+      1280,
+      1920,
+      2560
     ],
-    "height": 960,
-    "width": 1280
+    "width": 2560,
+    "height": 1280,
+    "mobile": {
+      "widths": [
+        640,
+        960
+      ],
+      "width": 960,
+      "height": 720
+    }
   },
   "article-hero": {
-    "ratio": "16 / 7",
     "widths": [
-      768,
       1280,
-      1920
+      1920,
+      2560
     ],
-    "height": 840,
-    "width": 1920
+    "width": 2560,
+    "height": 1280,
+    "mobile": {
+      "widths": [
+        640,
+        960
+      ],
+      "width": 960,
+      "height": 720
+    }
   },
   "card-rate-factors": {
-    "ratio": "16 / 9",
     "widths": [
       480,
       800
     ],
-    "height": 450,
-    "width": 800
+    "width": 800,
+    "height": 450
   },
   "card-deductibles": {
-    "ratio": "16 / 9",
     "widths": [
       480,
       800
     ],
-    "height": 450,
-    "width": 800
+    "width": 800,
+    "height": 450
   },
   "card-shopping-around": {
-    "ratio": "16 / 9",
     "widths": [
       480,
       800
     ],
-    "height": 450,
-    "width": 800
+    "width": 800,
+    "height": 450
   }
 }
