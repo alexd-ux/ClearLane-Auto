@@ -1912,7 +1912,7 @@ ol {
 
 /* ---------- Comparison chart (landing page) ---------- */
 .compare-chart {
-  max-width: 980px;
+  width: 100%; /* fills the section's container, matching the other sections */
 }
 .compare-table {
   width: 100%;
@@ -1941,7 +1941,7 @@ ol {
   color: var(--navy);
 }
 .compare-table__corner {
-  width: 42%;
+  width: 34%; /* feature column; the three comparison columns share the rest equally */
 }
 .compare-table tbody th {
   text-align: left;
