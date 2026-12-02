@@ -176,6 +176,12 @@ from Corgi, is proposed as a test only (see the note below and the Task 1 sectio
    form step, in the landing hero and the final call to action, and under the homepage hero buttons. The number comes
    from the actual flow: 9 short screens (age, ZIP, year, make, model, insured now, record, home, contact).
 
+**What we avoided from Lemonade's questionnaire.** Going back is hard, there's no clear way out, the menu icon is
+small and easy to miss, and it asks personal questions such as height and weight. ClearLane's flow keeps Back
+visible beside Continue on every screen, shows a labelled progress bar, keeps the full site header (logo links home,
+plus a "Menu" button with a text label on phones) so leaving is always one tap away, keeps answers for the visit so
+people can leave and come back, and asks nothing more personal than an age range.
+
 **A note on the references.** Lemonade and Corgi sell insurance, so most of their persuasion (coverage promises,
 "covered in seconds", price guarantees, ratings, claims stories) is about the policy itself. ClearLane sells a free
 comparison tool and can't make those claims, so only interaction and presentation patterns carried over. From Corgi,
