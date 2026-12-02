@@ -21,9 +21,9 @@ export function Footer({ minimal = false }: { minimal?: boolean }) {
         <p className="footer__disclosure">
           <strong>Important:</strong> ClearLane Auto is a comparison and referral service, not an insurance company. We
           don’t issue policies, set rates or handle claims. Coverage, pricing and eligibility are determined by the
-          insurer you choose. ClearLane Auto is a fictional brand created for a design exercise.
+          insurer you choose.
         </p>
-        <p className="footer__legal">© {new Date().getFullYear()} ClearLane Auto (fictional). All examples are illustrative.</p>
+        <p className="footer__legal">© {new Date().getFullYear()} ClearLane Auto</p>
       </div>
     </footer>
   );

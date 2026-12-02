@@ -7,10 +7,13 @@ import { ROUTES } from "@/lib/content";
 import { CompareLink } from "./CompareLink";
 import { Wordmark } from "./Wordmark";
 
+// Page links plus jump links to homepage sections (they work from any page).
 const NAV = [
   { href: ROUTES.home, label: "Home" },
+  { href: `${ROUTES.home}#how-it-works`, label: "How it works" },
+  { href: `${ROUTES.home}#coverage`, label: "Coverage" },
+  { href: ROUTES.article, label: "Learn" },
   { href: ROUTES.compare, label: "Compare by age" },
-  { href: ROUTES.article, label: "Learn: what affects your rate" },
 ];
 
 export function SiteHeader() {

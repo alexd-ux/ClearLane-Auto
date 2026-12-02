@@ -7,14 +7,20 @@ export const ROUTES = {
   article: "/blog/what-affects-your-car-insurance-rate/",
 } as const;
 
+// exampleMonthly = ILLUSTRATIVE example monthly premiums used only to show how
+// pricing can vary by age. They are not quotes, averages or offers, and are labelled as such everywhere they appear.
 export const AGE_RANGES = [
-  { id: "18-24", label: "18–24" },
-  { id: "25-34", label: "25–34" },
-  { id: "35-44", label: "35–44" },
-  { id: "45-54", label: "45–54" },
-  { id: "55-64", label: "55–64" },
-  { id: "65-plus", label: "65+" },
+  { id: "18-24", label: "18–24", exampleMonthly: 189 },
+  { id: "25-34", label: "25–34", exampleMonthly: 132 },
+  { id: "35-44", label: "35–44", exampleMonthly: 118 },
+  { id: "45-54", label: "45–54", exampleMonthly: 112 },
+  { id: "55-64", label: "55–64", exampleMonthly: 109 },
+  { id: "65-plus", label: "65+", exampleMonthly: 121 },
 ] as const;
+
+export const LOWEST_EXAMPLE_RATE = Math.min(...AGE_RANGES.map((a) => a.exampleMonthly));
+export const RATE_DISCLAIMER =
+  "Illustrative example rates for a single driver with a clean record and one vehicle. Not a quote or an offer. Your actual rate depends on your details and the insurer.";
 
 export type AgeRangeId = (typeof AGE_RANGES)[number]["id"];
 
@@ -114,15 +120,19 @@ export const COVERAGE_EXAMPLES: CoverageExample[] = [
 ];
 
 export interface ArticleCard {
+  id: string;
   title: string;
   summary: string;
   readTime: string;
   href?: string;
   tag: string;
+  photo: { name: string; alt: string; brief: string };
 }
 
 export const ARTICLES: ArticleCard[] = [
   {
+    id: "rate-factors",
+    photo: { name: "card-rate-factors", alt: "A driver checking the dashboard before setting off", brief: "driver at the wheel, dashboard in view" },
     title: "What affects your car insurance rate?",
     summary: "The common factors insurers look at, and which ones you can actually influence.",
     readTime: "4 min read",
@@ -130,15 +140,19 @@ export const ARTICLES: ArticleCard[] = [
     tag: "Rates",
   },
   {
+    id: "deductibles",
+    photo: { name: "card-deductibles", alt: "A person reviewing paperwork at a kitchen table", brief: "person reviewing bills at a kitchen table" },
     title: "Choosing a deductible you can live with",
     summary: "How deductibles and premiums trade off, and a simple way to pick yours.",
-    readTime: "Coming soon",
+    readTime: "3 min read",
     tag: "Coverage",
   },
   {
+    id: "shopping-around",
+    photo: { name: "card-shopping-around", alt: "A couple loading a car for a road trip", brief: "couple or family loading a car" },
     title: "When is it worth shopping around?",
     summary: "Life changes that make it a good moment to compare your options again.",
-    readTime: "Coming soon",
+    readTime: "4 min read",
     tag: "Shopping",
   },
 ];

@@ -4,9 +4,10 @@ import { ComparisonForm } from "@/components/ComparisonForm";
 import { DebugPanel } from "@/components/DebugPanel";
 import { Footer } from "@/components/Footer";
 import { Icons } from "@/components/Illustrations";
+import { Photo } from "@/components/Photo";
+import { SiteHeader } from "@/components/SiteHeader";
 import { StickyCta } from "@/components/StickyCta";
-import { Wordmark } from "@/components/Wordmark";
-import { LANDING_FAQS } from "@/lib/content";
+import { AGE_RANGES, LANDING_FAQS, RATE_DISCLAIMER } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Compare auto insurance options for your age",
@@ -23,23 +24,21 @@ const NEXT_STEPS = [
 export default function CampaignLandingPage() {
   return (
     <>
-      <header className="site-header site-header--minimal">
-        <a href="#main" className="skip-link">
-          Skip to content
-        </a>
-        <div className="container site-header__inner">
-          <Wordmark />
-          <p className="site-header__note">
-            <Icons.lock /> Free · No obligation
-          </p>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main id="main">
         <section className="lp-hero">
+          <Photo
+            name="landing-hero"
+            alt=""
+            decorative
+            priority
+            brief="open highway through scenery, car in the distance (wide, landscape)"
+            className="lp-hero__photo"
+          />
           <div className="container lp-hero__grid">
             <div className="lp-hero__copy">
-              <p className="eyebrow">Auto insurance comparison</p>
+              <p className="eyebrow eyebrow--light">Auto insurance comparison</p>
               <h1 className="display">Compare auto insurance options for your age.</h1>
               <p className="lead">
                 Insurers weigh age differently. Start with your age range and ZIP code, and we’ll help you see options that
@@ -83,29 +82,31 @@ export default function CampaignLandingPage() {
           </div>
         </section>
 
-        <section className="section section--tint" aria-labelledby="age-heading">
-          <div className="container split">
-            <div>
-              <h2 className="section-title" id="age-heading">
-                Why your age range matters
-              </h2>
-              <p>
-                Many insurers consider age alongside your driving record, vehicle and location. Newer drivers and some older
-                drivers may see different pricing than drivers in mid-life, and discounts can vary too.
-              </p>
-              <p>
-                Because every insurer weighs these factors in its own way, comparing is often the clearest way to see what’s
-                available to you.
-              </p>
-            </div>
-            <div className="callout">
-              <p className="callout__label">Illustrative example only</p>
-              <p className="callout__body">
-                Two drivers with the same car in the same ZIP code can receive different quotes from the same insurer if
-                they’re in different age ranges. A third insurer might rank them the other way around.
-              </p>
-              <p className="fine-print">Not a quote or a prediction of your price.</p>
-            </div>
+        <section className="section section--tint" id="example-rates" aria-labelledby="rates-heading">
+          <div className="container">
+            <p className="eyebrow">Example rates by age</p>
+            <h2 className="section-title" id="rates-heading">
+              How prices can change with age
+            </h2>
+            <p className="section-intro">
+              Many insurers consider age alongside your driving record, vehicle and location. These examples show the kind of
+              difference age can make. Every insurer weighs it differently, which is why comparing helps.
+            </p>
+            <ul className="rates">
+              {AGE_RANGES.map((a) => (
+                <li key={a.id} className="rate">
+                  <span className="rate__age">Age {a.label}</span>
+                  <span className="rate__price">
+                    ${a.exampleMonthly}
+                    <span className="rate__unit">/mo*</span>
+                  </span>
+                  <a href="#start" className="rate__link">
+                    Compare now <Icons.arrow />
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="fine-print rates__note">*{RATE_DISCLAIMER}</p>
           </div>
         </section>
 
@@ -123,14 +124,14 @@ export default function CampaignLandingPage() {
             <div className="cta-band">
               <h2 id="final-heading">Ready when you are.</h2>
               <p>Pick your age range to start. It takes about a minute.</p>
-              <a href="#start" className="btn btn--light btn--lg">
+              <a href="#start" className="btn btn--primary btn--lg">
                 Compare my options
               </a>
             </div>
           </div>
         </section>
       </main>
-      <Footer minimal />
+      <Footer />
       <StickyCta />
       <DebugPanel />
     </>

@@ -1,38 +1,47 @@
 import Link from "next/link";
 import type { ArticleCard } from "@/lib/content";
 import { Icons } from "./Illustrations";
+import { Photo } from "./Photo";
 
-/** Editorial cards. Cards without an href render as clearly labelled previews. */
+/**
+ * Editorial cards. Cards with an href link to a real article. Preview cards (no page yet)
+ * still show a "Read more" link, which points at the card itself so it goes nowhere and
+ * never jumps the page; they carry a small "Preview" tag as the brief asks.
+ */
 export function ArticleCards({ items, headingLevel = 3 }: { items: ArticleCard[]; headingLevel?: 2 | 3 }) {
   const H = `h${headingLevel}` as "h2" | "h3";
   return (
     <ul className="cards">
-      {items.map((a) => (
-        <li key={a.title} className={`card${a.href ? " card--link" : " card--preview"}`}>
-          <div className={`card__art card__art--${a.tag.toLowerCase()}`} aria-hidden="true" />
-          <div className="card__body">
-            <p className="card__meta">
-              <span className="tag">{a.tag}</span>
-              {a.href ? <span>{a.readTime}</span> : <span className="tag tag--muted">Preview · Coming soon</span>}
-            </p>
-            <H className="card__title">
-              {a.href ? (
-                <Link href={a.href} className="card__link">
-                  {a.title}
-                </Link>
-              ) : (
-                a.title
-              )}
-            </H>
-            <p>{a.summary}</p>
-            {a.href && (
+      {items.map((a) => {
+        const isPreview = !a.href;
+        return (
+          <li key={a.id} id={`article-${a.id}`} className={`card card--link${isPreview ? " card--preview" : ""}`}>
+            <Photo name={a.photo.name} alt={a.photo.alt} brief={a.photo.brief} className="card__photo" />
+            <div className="card__body">
+              <p className="card__meta">
+                <span className="tag">{a.tag}</span>
+                <span>{a.readTime}</span>
+                {isPreview && <span className="tag tag--muted">Preview</span>}
+              </p>
+              <H className="card__title">
+                {isPreview ? (
+                  <a href={`#article-${a.id}`} className="card__link">
+                    {a.title}
+                  </a>
+                ) : (
+                  <Link href={a.href!} className="card__link">
+                    {a.title}
+                  </Link>
+                )}
+              </H>
+              <p>{a.summary}</p>
               <span className="card__cta" aria-hidden="true">
-                Read article <Icons.arrow />
+                Read more <Icons.arrow />
               </span>
-            )}
-          </div>
-        </li>
-      ))}
+            </div>
+          </li>
+        );
+      })}
     </ul>
   );
 }

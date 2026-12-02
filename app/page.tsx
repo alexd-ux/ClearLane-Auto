@@ -4,7 +4,8 @@ import { ArticleCards } from "@/components/ArticleCards";
 import { CompareLink } from "@/components/CompareLink";
 import { CoverageExplorer } from "@/components/CoverageExplorer";
 import { Footer } from "@/components/Footer";
-import { Icons, RoadIllustration } from "@/components/Illustrations";
+import { Icons } from "@/components/Illustrations";
+import { Photo } from "@/components/Photo";
 import { SiteHeader } from "@/components/SiteHeader";
 import { ARTICLES, HOME_FAQS } from "@/lib/content";
 
@@ -50,7 +51,13 @@ export default function HomePage() {
               <p className="fine-print">Free to use. We’re a comparison service, not an insurer.</p>
             </div>
             <div className="hero__art">
-              <RoadIllustration className="illustration" />
+              <Photo
+                name="home-hero"
+                alt="A smiling driver sitting in their car on a sunny day"
+                brief="relaxed driver aged 35–65 smiling in or beside their car, natural light"
+                className="hero__photo"
+                priority
+              />
             </div>
           </div>
         </section>

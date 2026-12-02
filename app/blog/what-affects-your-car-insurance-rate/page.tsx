@@ -3,7 +3,8 @@ import Link from "next/link";
 import { ArticleCards } from "@/components/ArticleCards";
 import { CompareLink } from "@/components/CompareLink";
 import { Footer } from "@/components/Footer";
-import { FactorsIllustration, Icons } from "@/components/Illustrations";
+import { Icons } from "@/components/Illustrations";
+import { Photo } from "@/components/Photo";
 import { SiteHeader } from "@/components/SiteHeader";
 import { ARTICLES, ROUTES } from "@/lib/content";
 
@@ -52,7 +53,13 @@ export default function ArticlePage() {
               at the factors insurers commonly consider, and which ones are within your control.
             </p>
             <p className="byline">By the ClearLane editorial team · Updated December 2026</p>
-            <FactorsIllustration className="illustration article__hero" />
+            <Photo
+              name="article-hero"
+              alt="A driver's hands on the steering wheel on an open road"
+              brief="hands on a steering wheel, road ahead through the windshield (wide)"
+              className="article__hero"
+              priority
+            />
           </header>
 
           <div className="container article__layout">
@@ -121,6 +128,10 @@ export default function ArticlePage() {
                 Many insurers factor in age and years of driving experience, because these tend to correlate with claim
                 patterns. Newer drivers often see higher prices, while prices may shift again later in life. Each insurer
                 weighs age differently, which is one reason comparing by age range can be useful.
+              </p>
+              <p>
+                Experience matters as well as age. A driver who was first licensed later in life may be treated more like
+                a newer driver, while years of continuous coverage can work in your favor with some insurers.
               </p>
 
               <h2 id="coverage">The coverage you choose</h2>
@@ -201,6 +212,11 @@ export default function ArticlePage() {
                 differently, comparing options is one of the most practical ways to find coverage that fits your budget
                 and your needs.
               </p>
+              <ul>
+                <li>Review your coverage and deductible each year, not only when something changes.</li>
+                <li>Ask insurers which discounts you might qualify for, such as bundling or safe-driving programs.</li>
+                <li>Compare options when your policy is up for renewal or after a move, a new car or a new driver.</li>
+              </ul>
 
               <aside className="inline-cta" aria-labelledby="inline-cta-title">
                 <div>

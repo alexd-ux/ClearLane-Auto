@@ -4,7 +4,9 @@ Three connected pages for **ClearLane Auto**, a fictional auto insurance compari
 a campaign landing page, a brand homepage, and a blog article. Built with **Next.js (App Router) + TypeScript**,
 exported as a fully static site.
 
-> ClearLane Auto is fictional. It is a comparison and referral service, not an insurer. No real data is sent anywhere.
+> ClearLane Auto is a fictional brand created for this exercise. No real data is sent anywhere.
+
+**Live preview:** https://alexd-ux.github.io/ClearLane-Auto/
 
 ## Setup and run
 
@@ -36,8 +38,8 @@ NEXT_PUBLIC_BASE_PATH=/ClearLane-Auto npm run build
 | Campaign landing page (Task 1) | `/compare/age/` |
 | Blog article (Task 3) | `/blog/what-affects-your-car-insurance-rate/` |
 
-Try the landing page with campaign parameters:
-`/compare/age/?utm_source=demo_ads&utm_campaign=age_test&click_id=abc123`
+Try the landing page with campaign parameters and the event log panel:
+`/compare/age/?utm_source=demo_ads&utm_campaign=age_test&click_id=abc123&debug=1`
 
 ## Screenshots
 
@@ -66,8 +68,9 @@ components/
   CoverageExplorer.tsx Tabs pattern with arrow-key support
   Accordion.tsx        FAQ accordion (shared by homepage and landing page)
   ArticleCards.tsx     Editorial cards (links or labelled previews)
-  DebugPanel.tsx       On-page event log + "make next submission fail" toggle
-  StickyCta.tsx, Footer.tsx, Wordmark.tsx, Illustrations.tsx
+  DebugPanel.tsx       On-page event log + "make next submission fail" toggle (shown with ?debug=1)
+  Photo.tsx            Photo slot: uses /public/images/<name>.jpg if present, else a branded placeholder
+  StickyCta.tsx, Footer.tsx, Wordmark.tsx, Illustrations.tsx (icon set)
 lib/
   attribution.ts       Capture / persist / append campaign params
   analytics.ts         Mock event tracking (console + in-memory)
@@ -94,7 +97,7 @@ lib/
 ### How to trigger the mock error
 Any of these:
 1. Add `?mock_error=1` to the landing page URL. The **first** submission fails; **Try again** succeeds.
-2. Tick **Make next submission fail** in the **Event log** panel (bottom-left on desktop; add `?debug=1` to show it on mobile).
+2. Add `?debug=1` to the URL to show the **Event log** panel (bottom-left), then tick **Make next submission fail**.
 3. Enter ZIP `00000`, which always fails (simulates a service outage).
 
 ### Attribution
@@ -105,7 +108,7 @@ the mock submission payload (`attribution` field) and in every analytics event. 
 ### Events
 - `age_selected` fires each time a range is chosen (`is_change` tells first choice from a change).
 - `comparison_started` fires **only** after a successful mock submission. Validation failures and request errors do not fire it.
-- Events go to the browser console (`[analytics] …`) and the on-page Event log.
+- Events go to the browser console (`[analytics] …`) and to the on-page Event log when `?debug=1` is in the URL.
 - **Privacy:** events never include the age range or ZIP. They carry page, attribution params, step, and request id only.
   The answers appear only in the mock submission payload (logged as `[mock submit] payload`).
 
@@ -115,7 +118,7 @@ the mock submission payload (`attribution` field) and in every analytics event. 
 
 | # | Change | Friction it addresses | Expected effect |
 | --- | --- | --- | --- |
-| 1 | **The form is the hero.** Headline matches the ad ("Compare auto insurance options for your age."), and the age picker sits beside it on desktop and directly under it on mobile, with large one-tap buttons. | Visitors arriving from the ad have to hunt for where to start, and small dropdowns are fiddly on phones. | More visitors make a first selection. Expect the biggest lift in age-selection rate on mobile. |
+| 1 | **The form is the hero, with an example price.** Headline matches the ad ("Compare auto insurance options for your age."). The form card says "Compare auto insurance by age" and shows an illustrative "Example rates from $109/mo*", with large one-tap age buttons beside the headline on desktop and right under it on mobile. A labelled "Example rates by age" section below backs the number up. | Visitors arriving from the ad have to hunt for where to start, don't know roughly what to expect to pay, and small dropdowns are fiddly on phones. | More visitors make a first selection. A concrete, clearly labelled example price gives a reason to continue. Expect the biggest lift in age-selection rate on mobile. |
 | 2 | **One question at a time, with a visible 2-step progress bar** and the chosen age kept in an editable chip. | An unknown-length form feels like effort. Fear of making a mistake causes hesitation. | Higher completion from age selection to ZIP submit, because the end is visible and errors are easy to fix. |
 | 3 | **Reassurance and honest recovery at the point of action.** "Free, no phone number or email needed to start," clear ZIP error messages, and a retry that keeps answers. | Worry about spam calls and cost; losing input on an error causes drop-off. | Fewer abandons at the ZIP step and after errors. |
 
@@ -139,18 +142,36 @@ Two ideas adapted from the approachable-insurance references (adapted to ClearLa
    usually doesn't, who often considers it, and the trade-off. This builds understanding without pretending to be a quote.
 
 **How the homepage and landing page differ:** the landing page serves visitors who already clicked an ad with a single
-intent, so it uses a minimal header with no navigation, puts the form first, and keeps every section pointed back to the
-form. The homepage serves visitors who don't know ClearLane yet. It has full navigation and puts explanation first
+intent, so it puts the form first, shows example prices by age, and keeps every section pointed back to the form. It
+shares the site header for consistency; a header with no navigation is a good A/B test candidate, since it removes exits. The homepage serves visitors who don't know ClearLane yet. It has full navigation and puts explanation first
 (how it works, coverage explorer, reasons to compare, resources), with "Compare my options" always available but not forced.
 
 ## Design notes
 
-- **Palette:** warm white `#FBF8F3`, navy `#14213D` text, teal `#0F7B7D` for actions (meets WCAG AA on white and warm
-  white), a brighter teal and a soft sun yellow for illustration only.
+- **Palette:** warm white `#FBF8F3`, navy `#14213D` text, a bright, playful teal (`#14C7B4`) for fills, icons and glows,
+  and a deeper teal (`#0B8583`) for links and small text so they keep WCAG AA contrast. Primary buttons use a teal
+  gradient with a soft teal glow. Button text is 18px extra-bold so white on the gradient counts as large text.
 - **Type:** Figtree, a rounded geometric sans that feels friendly without being childish. One type scale for all pages.
-- **Illustrations:** original inline SVGs (a road splitting into three lanes, dials for rating factors), so they scale
-  cleanly and need no image hosting.
+- **Photography:** real-world photos (people 35–65 and their cars, open roads) instead of illustrations, closer to what
+  drivers expect from an insurance brand. See the shot list below.
 - **Reused components:** `CompareLink`, `Accordion`, `ArticleCards`, `Footer`, `Wordmark`, the step cards, buttons, callouts.
+
+## Photography
+
+Drop photos into `public/images/` with these names (`.jpg`, `.webp` or `.png`) and rebuild. Until a file exists, a
+branded placeholder shows which photo goes there.
+
+| File name | Where | What to look for | Shape |
+| --- | --- | --- | --- |
+| `landing-hero` | Landing page, behind the form | Open highway through scenery, car small in the distance, calm daylight. Keep the left side simple so the headline reads. | Wide landscape, at least 2400×1400 |
+| `home-hero` | Homepage hero | A relaxed driver aged 35–65 smiling in or beside their car, natural light, not posed or corporate | 4:3, at least 1600×1200 |
+| `article-hero` | Article top | Hands on a steering wheel with the road ahead through the windshield | Wide 16:7, at least 1800×800 |
+| `card-rate-factors` | Resource card 1 | A driver at the wheel, dashboard in view | 16:9, at least 1200×675 |
+| `card-deductibles` | Resource card 2 | A person reviewing bills or paperwork at a kitchen table | 16:9, at least 1200×675 |
+| `card-shopping-around` | Resource card 3 | A couple or family loading a car for a trip | 16:9, at least 1200×675 |
+
+Use free-licence sources such as Unsplash or Pexels, avoid visible brand logos and licence plates, and favour warm,
+natural light that suits the warm white and teal palette.
 
 ## Verification notes
 
@@ -167,7 +188,9 @@ Checked with a headless Chrome script (Playwright) against the static build, plu
   carries all three params.
 - Mobile menu: opens with focus on the first link, closes on Escape and returns focus to the toggle.
 - Coverage explorer: arrow keys, Home and End move selection, and the panel updates.
-- Article: unique `<title>` and meta description, one `<h1>`, h2 sections, ~580 words of body copy.
+- Article: unique `<title>` and meta description, one `<h1>`, h2 sections, about 600 words of body copy.
+- Navigation: moving between pages lands at the top of the new page, and header jump links (How it works, Coverage)
+  land on their sections from any page.
 - Visible focus rings on all interactive elements; skip link on every page; all inputs have labels.
 
 ## AI usage
@@ -190,4 +213,5 @@ _To fill in._
   `withAttribution` and ZIP validation.
 - No analytics provider. `track()` is the single place to connect one.
 - The "Event log" panel is for review and should be removed or gated before real traffic.
-- Article related cards are previews without pages, as the brief allows.
+- Article related cards are previews without pages, as the brief allows. Their "Read more" links stay on the page.
+- Photos are not yet supplied; placeholders show where each one goes.

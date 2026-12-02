@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { track } from "@/lib/analytics";
-import { AGE_RANGES, type AgeRangeId } from "@/lib/content";
+import { AGE_RANGES, LOWEST_EXAMPLE_RATE, type AgeRangeId } from "@/lib/content";
 import { submitComparison } from "@/lib/mockSubmit";
 import { useAttribution } from "@/lib/useAttribution";
 import { Icons } from "./Illustrations";
@@ -114,8 +114,8 @@ export function ComparisonForm() {
           </div>
           <h2 className="form-card__title">Your comparison has started</h2>
           <p>
-            Thanks! We’re matching options for drivers aged <strong>{ageLabel}</strong> near <strong>{zip}</strong>. In a
-            real flow, you’d now see a short list of options to review at your own pace.
+            Thanks! We’re matching options for drivers aged <strong>{ageLabel}</strong> near <strong>{zip}</strong>. Next,
+            you’ll see a short list of options to review at your own pace.
           </p>
           <dl className="form-result__meta">
             <div>
@@ -123,7 +123,6 @@ export function ComparisonForm() {
               <dd>{requestId}</dd>
             </div>
           </dl>
-          <p className="fine-print">This is a demo. No information was sent anywhere.</p>
           <button type="button" className="btn btn--ghost" onClick={startOver}>
             Start a new comparison
           </button>
@@ -142,10 +141,16 @@ export function ComparisonForm() {
 
       {step === "age" ? (
         <div role="group" aria-labelledby={ids.age}>
+          <p className="form-card__kicker">Compare auto insurance by age</p>
           <h2 className="form-card__title" id={ids.age} ref={ageHeadingRef} tabIndex={-1}>
-            How old are you?
+            What’s your age range?
           </h2>
-          <p className="form-card__hint">Choose your age range to start.</p>
+          <p className="form-card__price">
+            Example rates from <strong>${LOWEST_EXAMPLE_RATE}/mo</strong>
+            <a href="#example-rates" className="form-card__asterisk" aria-label="About these illustrative example rates">
+              *
+            </a>
+          </p>
           <div className="age-grid">
             {AGE_RANGES.map((range) => (
               <button
@@ -173,11 +178,12 @@ export function ComparisonForm() {
               Change<span className="visually-hidden"> age range</span>
             </button>
           </div>
+          <p className="form-card__kicker">Last step</p>
           <h2 className="form-card__title">
-            <label htmlFor={ids.zip}>What’s your ZIP code?</label>
+            <label htmlFor={ids.zip}>Where do you keep your car?</label>
           </h2>
           <p className="form-card__hint" id={ids.zipHint}>
-            Options vary by location. 5 digits, like 02134.
+            Enter your 5-digit ZIP code. Prices and options vary by location.
           </p>
           <input
             ref={zipInputRef}
@@ -229,7 +235,7 @@ export function ComparisonForm() {
             {submitting ? "Submitting, please wait." : ""}
           </p>
           <p className="fine-print form-card__privacy">
-            <Icons.lock /> Free to use. No phone number or email needed to start.
+            <Icons.lock /> Free to compare. No phone number or email needed to start.
           </p>
         </form>
       )}
