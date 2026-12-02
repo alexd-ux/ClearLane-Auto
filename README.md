@@ -141,8 +141,8 @@ the mock submission payload (`attribution` field) and in every analytics event. 
 
 | # | Change | Friction it addresses | Expected effect |
 | --- | --- | --- | --- |
-| 1 | **The form is the hero, with an example price.** Headline matches the ad ("Compare auto insurance options for your age."). The form card says "Compare auto insurance by age" and shows an illustrative "Example rates from $109/mo*", with large one-tap age buttons beside the headline on desktop and right under it on mobile. A labelled "Example rates by age" section below backs the number up. | Visitors arriving from the ad have to hunt for where to start, don't know roughly what to expect to pay, and small dropdowns are fiddly on phones. | More visitors make a first selection. A concrete, clearly labelled example price gives a reason to continue. Expect the biggest lift in age-selection rate on mobile. |
-| 2 | **One question at a time, with a visible 2-step progress bar** and the chosen age kept in an editable chip. | An unknown-length form feels like effort. Fear of making a mistake causes hesitation. | Higher completion from age selection to ZIP submit, because the end is visible and errors are easy to fix. |
+| 1 | **The form is the hero, with an example price.** Headline matches the ad ("Compare auto insurance options for your age."). The form card says "Compare auto insurance by age" and shows "Illustrative example: from $109/mo*", with large one-tap age buttons beside the headline on desktop and right under it on mobile. A section labelled "Illustrative examples by age" below backs the number up. | Visitors arriving from the ad have to hunt for where to start, don't know roughly what to expect to pay, and small dropdowns are fiddly on phones. | More visitors make a first selection. A concrete, clearly labelled example price gives a reason to continue. Expect the biggest lift in age-selection rate on mobile. |
+| 2 | **One question at a time, with a labelled progress bar** (About you, Vehicle, Coverage, Driver, Contact) that fills on every answer, and the chosen age kept in an editable chip. | An unknown-length form feels like effort. Fear of making a mistake causes hesitation. | Higher completion from age selection to ZIP submit, because the length is visible and errors are easy to fix. |
 | 3 | **Reassurance, a side-by-side comparison chart, and honest recovery.** A "simpler way to compare" table sets ClearLane against going to one insurer's site and typical quote sites (generic categories, no named companies), on points ClearLane's flow actually delivers. "Free, no phone number or email needed to start," clear ZIP error messages, and a retry that keeps answers. | Worry about spam calls and cost, doubt about why to use a comparison service at all, and losing input on an error. | Fewer abandons at the ZIP step and after errors. |
 
 **How I would test it:** a 50/50 A/B split of paid traffic from the same ad set between the current page and this
@@ -151,7 +151,31 @@ detectable effect) instead of stopping when results look good. Segment by device
 Watch the funnel steps (visit → age_selected → comparison_started) to see where the lift comes from.
 
 **Downstream quality metric:** the share of started comparisons that go on to a **completed quote request with an
-insurer** (or a referral accepted). This guards against a variation that only produces more low-intent starts.
+insurer** (or a referral accepted). This guards against a variation that only produces more low-intent starts. In
+this build, the closest measurable proxy is `details_completed ÷ comparison_started`.
+
+## A/B testing roadmap
+
+The brief asks how to test the landing-page variation (above). This roadmap goes further: the tests to run next, in
+priority order, one at a time on the campaign landing page unless noted. Each runs as a 50/50 split by visitor, with
+the sample size fixed in advance from the baseline rate and a minimum detectable effect, for at least two full weeks.
+Results are segmented by device and `utm_source`.
+
+**Primary metric for all tests:** `comparison_started ÷ landing visits`, unless a test targets the details flow.
+**Standing guardrails:** `details_completed ÷ comparison_started` (lead completeness), ZIP validation error rate,
+request error rate, and mobile vs desktop split. A variant that lifts the primary metric but drops a guardrail is not a win.
+
+| Priority | Hypothesis | Control vs variant | Primary metric | Extra guardrail |
+| --- | --- | --- | --- | --- |
+| 1 | The redesigned landing page starts more comparisons than the original reference layout | Original page vs this variation (the brief's test) | Comparison starts ÷ visits | Downstream completion |
+| 2 | Seeing an illustrative price up front gives people a reason to start | Form card without vs with "Illustrative example: from $109/mo" | `age_selected ÷ visits` | Comparison starts; any complaints about price |
+| 3 | A side-by-side chart answers "why use a comparison service?" | Landing page without vs with the comparison chart | Comparison starts ÷ visits | Scroll depth to the form |
+| 4 | Removing navigation keeps ad traffic focused | Full site header vs a logo-only header on the landing page | Comparison starts ÷ visits | Exits to other pages |
+| 5 | People in the hero feel more relatable than scenery for drivers aged 35–65 | Aerial road vs a couple photo behind the form | `age_selected ÷ visits` | Mobile load time of the hero |
+| 6 | Fewer questions raise completion without hurting lead quality | Details flow with 6 questions vs 4 (drop record and home) | `details_completed ÷ comparison_started` | Lead acceptance by insurers or agents (offline) |
+| 7 | Tapping an answer to move on is faster than tapping Continue | Continue button vs auto-advance on single-choice steps | `details_completed ÷ comparison_started` | Back-button use, error rate |
+
+Tests 2 to 5 all compete for the same landing traffic, so they run one after another, not at the same time.
 
 ## Task 2: Reference choices
 
@@ -247,17 +271,27 @@ Verification: the build was compiled with TypeScript strict mode, the interactiv
 automated browser script (results above), and screenshots at both breakpoints were reviewed by eye. Copy was checked
 against the brief's rules: no customer counts, partners, testimonials, savings figures, or author credentials.
 
+## Beyond the brief
+
+The brief scopes Task 1 to age → ZIP → mock submission and suggests about six hours in total. This project went
+further on purpose, and each addition is logged with its reasoning in the process document:
+
+- A full multi-step comparison flow after age and ZIP (`/compare/details/`). The brief's metric and events are unchanged.
+- A "simpler way to compare" chart, illustrative example rates, and a hedged-messaging pass.
+- An audience persona, a photography pipeline with art-directed crops, a negative-space logo, and an A/B testing roadmap.
+
 ## Time spent
 
 _To fill in._
 
 ## Known limitations and next steps
 
-- No real results screen after a successful start. Next: a results step with clearly labelled illustrative options.
-- Answers are kept in memory only; a page refresh resets the form. Next: persist answers in `sessionStorage`.
+- The results screen shows illustrative coverage ranges, not real quotes. A live version would hand the lead to insurers
+  or agents.
+- Answers persist in `sessionStorage` for the visit only; closing the tab clears them.
 - No automated test suite in the repo. Next: move the verification script into Playwright tests and add unit tests for
   `withAttribution` and ZIP validation.
 - No analytics provider. `track()` is the single place to connect one.
 - The "Event log" panel is for review and should be removed or gated before real traffic.
 - Article related cards are previews without pages, as the brief allows. Their "Read more" links stay on the page.
-- Current photos are scenery only. A people-focused homepage hero (a driver aged 35–65) would speak more directly to the audience.
+- Stock photos are licensed for this project only; originals are git-ignored.

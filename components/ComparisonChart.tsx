@@ -29,7 +29,7 @@ const ROWS: Row[] = [
     others: "yes",
   },
   { feature: "Start with just age range and ZIP", clearlane: "yes", direct: "no", others: "varies" },
-  { feature: "No phone number or email to start", clearlane: "yes", direct: "varies", others: "no" },
+  { feature: "No phone number or email to start", clearlane: "yes", direct: "varies", others: "varies" },
   { feature: "Coverage explained in plain language", clearlane: "yes", direct: "varies", others: "varies" },
   { feature: "Free, with no obligation to switch", clearlane: "yes", direct: "yes", others: "yes" },
 ];
