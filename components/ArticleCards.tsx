@@ -16,7 +16,7 @@ export function ArticleCards({ items, headingLevel = 3 }: { items: ArticleCard[]
         const isPreview = !a.href;
         return (
           <li key={a.id} id={`article-${a.id}`} className={`card card--link${isPreview ? " card--preview" : ""}`}>
-            <Photo name={a.photo.name} alt={a.photo.alt} brief={a.photo.brief} className="card__photo" />
+            <Photo name={a.photo.name} alt={a.photo.alt} brief={a.photo.brief} className="card__photo" sizes="(min-width: 1100px) 360px, (min-width: 700px) 45vw, 100vw" />
             <div className="card__body">
               <p className="card__meta">
                 <span className="tag">{a.tag}</span>

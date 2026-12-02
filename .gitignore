@@ -5,3 +5,6 @@ next-env.d.ts
 *.tsbuildinfo
 .DS_Store
 .env*.local
+
+# Full-resolution source photos (large, licensed stock). Only optimized copies in public/images are committed.
+assets/photos-original/

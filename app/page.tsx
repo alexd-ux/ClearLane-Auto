@@ -53,7 +53,8 @@ export default function HomePage() {
             <div className="hero__art">
               <Photo
                 name="home-hero"
-                alt="A smiling driver sitting in their car on a sunny day"
+                alt="A convertible driving down a tree-lined road toward the sunset"
+                sizes="(min-width: 900px) 50vw, 100vw"
                 brief="relaxed driver aged 35–65 smiling in or beside their car, natural light"
                 className="hero__photo"
                 priority

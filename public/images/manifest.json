@@ -1,0 +1,59 @@
+{
+  "landing-hero": {
+    "ratio": "16 / 9",
+    "widths": [
+      768,
+      1280,
+      1920
+    ],
+    "height": 1080,
+    "width": 1920
+  },
+  "home-hero": {
+    "ratio": "4 / 3",
+    "widths": [
+      640,
+      960,
+      1280
+    ],
+    "height": 960,
+    "width": 1280
+  },
+  "article-hero": {
+    "ratio": "16 / 7",
+    "widths": [
+      768,
+      1280,
+      1920
+    ],
+    "height": 840,
+    "width": 1920
+  },
+  "card-rate-factors": {
+    "ratio": "16 / 9",
+    "widths": [
+      480,
+      800
+    ],
+    "height": 450,
+    "width": 800
+  },
+  "card-deductibles": {
+    "ratio": "16 / 9",
+    "widths": [
+      480,
+      800
+    ],
+    "height": 450,
+    "width": 800
+  },
+  "card-shopping-around": {
+    "ratio": "16 / 9",
+    "widths": [
+      480,
+      800
+    ],
+    "height": 450,
+    "width": 800
+  }
+}

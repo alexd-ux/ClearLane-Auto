@@ -132,7 +132,7 @@ export interface ArticleCard {
 export const ARTICLES: ArticleCard[] = [
   {
     id: "rate-factors",
-    photo: { name: "card-rate-factors", alt: "A driver checking the dashboard before setting off", brief: "driver at the wheel, dashboard in view" },
+    photo: { name: "card-rate-factors", alt: "Aerial view of a car on a straight road through a forest", brief: "driver at the wheel, dashboard in view" },
     title: "What affects your car insurance rate?",
     summary: "The common factors insurers look at, and which ones you can actually influence.",
     readTime: "4 min read",
@@ -141,7 +141,7 @@ export const ARTICLES: ArticleCard[] = [
   },
   {
     id: "deductibles",
-    photo: { name: "card-deductibles", alt: "A person reviewing paperwork at a kitchen table", brief: "person reviewing bills at a kitchen table" },
+    photo: { name: "card-deductibles", alt: "A car on a waterfront road at sunset", brief: "person reviewing bills at a kitchen table" },
     title: "Choosing a deductible you can live with",
     summary: "How deductibles and premiums trade off, and a simple way to pick yours.",
     readTime: "3 min read",
@@ -149,7 +149,7 @@ export const ARTICLES: ArticleCard[] = [
   },
   {
     id: "shopping-around",
-    photo: { name: "card-shopping-around", alt: "A couple loading a car for a road trip", brief: "couple or family loading a car" },
+    photo: { name: "card-shopping-around", alt: "A car parked at a bend in a sunny country road", brief: "couple or family loading a car" },
     title: "When is it worth shopping around?",
     summary: "Life changes that make it a good moment to compare your options again.",
     readTime: "4 min read",

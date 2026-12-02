@@ -516,6 +516,10 @@ ol {
 }
 
 /* ---------- Photos ---------- */
+.photo-frame {
+  display: block;
+  overflow: hidden;
+}
 .photo {
   display: block;
   width: 100%;

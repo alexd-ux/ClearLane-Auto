@@ -55,7 +55,8 @@ export default function ArticlePage() {
             <p className="byline">By the ClearLane editorial team · Updated December 2026</p>
             <Photo
               name="article-hero"
-              alt="A driver's hands on the steering wheel on an open road"
+              alt="View from a car window of a road winding toward the sea"
+              sizes="(min-width: 1200px) 1150px, 100vw"
               brief="hands on a steering wheel, road ahead through the windshield (wide)"
               className="article__hero"
               priority

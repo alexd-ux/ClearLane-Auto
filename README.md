@@ -158,20 +158,29 @@ shares the site header for consistency; a header with no navigation is a good A/
 
 ## Photography
 
-Drop photos into `public/images/` with these names (`.jpg`, `.webp` or `.png`) and rebuild. Until a file exists, a
-branded placeholder shows which photo goes there.
+Photos go through a small build step because a static export can't use Next.js's on-the-fly image optimisation
+(that needs a server).
 
-| File name | Where | What to look for | Shape |
+1. Put full-size originals in `assets/photos-original/`. This folder is git-ignored, so large licensed source files
+   never reach the public repo.
+2. Map each page slot to a source file in `scripts/optimize-images.mjs`.
+3. Run `npm run images`. It crops each photo to its slot's shape, makes several widths, and saves WebP plus a JPEG
+   fallback to `public/images/` with a `manifest.json`.
+4. `components/Photo.tsx` reads the manifest at build time and renders a `<picture>` with `srcset`/`sizes`
+   (phones download small files), width/height (no layout jump), eager loading for heroes and lazy loading for the rest.
+   A slot with no photo shows a branded placeholder.
+
+| Slot | Where | Current photo | Sizes made |
 | --- | --- | --- | --- |
-| `landing-hero` | Landing page, behind the form | Open highway through scenery, car small in the distance, calm daylight. Keep the left side simple so the headline reads. | Wide landscape, at least 2400×1400 |
-| `home-hero` | Homepage hero | A relaxed driver aged 35–65 smiling in or beside their car, natural light, not posed or corporate | 4:3, at least 1600×1200 |
-| `article-hero` | Article top | Hands on a steering wheel with the road ahead through the windshield | Wide 16:7, at least 1800×800 |
-| `card-rate-factors` | Resource card 1 | A driver at the wheel, dashboard in view | 16:9, at least 1200×675 |
-| `card-deductibles` | Resource card 2 | A person reviewing bills or paperwork at a kitchen table | 16:9, at least 1200×675 |
-| `card-shopping-around` | Resource card 3 | A couple or family loading a car for a trip | 16:9, at least 1200×675 |
+| `landing-hero` | Landing page, behind the form (decorative, empty alt) | Aerial mountain road with car | 768–1920 px, 16:9 |
+| `home-hero` | Homepage hero | Convertible on a tree-lined road at sunset | 640–1280 px, 4:3 |
+| `article-hero` | Article top | View from a car window toward the coast | 768–1920 px, 16:7 |
+| `card-rate-factors` | Resource card 1 | Aerial straight forest road | 480, 800 px, 16:9 |
+| `card-deductibles` | Resource card 2 | Waterfront road at sunset | 480, 800 px, 16:9 |
+| `card-shopping-around` | Resource card 3 | Car at a bend in a country road | 480, 800 px, 16:9 |
 
-Use free-licence sources such as Unsplash or Pexels, avoid visible brand logos and licence plates, and favour warm,
-natural light that suits the warm white and teal palette.
+The 18 optimised files total about 2.5 MB, against roughly 108 MB of originals. Every non-decorative photo has alt text
+describing what it shows.
 
 ## Verification notes
 
@@ -214,4 +223,4 @@ _To fill in._
 - No analytics provider. `track()` is the single place to connect one.
 - The "Event log" panel is for review and should be removed or gated before real traffic.
 - Article related cards are previews without pages, as the brief allows. Their "Read more" links stay on the page.
-- Photos are not yet supplied; placeholders show where each one goes.
+- Current photos are scenery only. A people-focused homepage hero (a driver aged 35–65) would speak more directly to the audience.
