@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Accordion } from "@/components/Accordion";
+import { ComparisonChart } from "@/components/ComparisonChart";
 import { ComparisonForm } from "@/components/ComparisonForm";
 import { DebugPanel } from "@/components/DebugPanel";
 import { Footer } from "@/components/Footer";
@@ -108,6 +109,22 @@ export default function CampaignLandingPage() {
               ))}
             </ul>
             <p className="fine-print rates__note">*{RATE_DISCLAIMER}</p>
+          </div>
+        </section>
+
+        <section className="section" aria-labelledby="why-heading">
+          <div className="container">
+            <p className="eyebrow">Why ClearLane</p>
+            <h2 className="section-title" id="why-heading">
+              A simpler way to compare
+            </h2>
+            <p className="section-intro">How starting with ClearLane stacks up against the other ways people usually shop.</p>
+            <ComparisonChart />
+            <div className="compare-chart__cta">
+              <a href="#start" className="btn btn--primary btn--lg">
+                Compare my options
+              </a>
+            </div>
           </div>
         </section>
 
