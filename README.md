@@ -250,8 +250,8 @@ against the brief's rules: no customer counts, partners, testimonials, savings f
 
 ## Beyond the brief
 
-The brief scopes Task 1 to age → ZIP → mock submission and suggests about six hours in total. This project went
-further on purpose, and each addition is logged with its reasoning in the process document:
+The brief scopes Task 1 to age → ZIP → mock submission. Within the six-hour budget, this project went further in
+scope on purpose, and each addition is logged with its reasoning in the process document:
 
 - A full multi-step comparison flow after age and ZIP (`/compare/details/`). The brief's metric and events are unchanged.
 - A "simpler way to compare" chart, illustrative example rates, and a hedged-messaging pass.
@@ -259,7 +259,8 @@ further on purpose, and each addition is logged with its reasoning in the proces
 
 ## Time spent
 
-_To fill in._
+About 3 hours so far, of the 6-hour budget, covering all three pages, the extended comparison flow, verification and
+this README. AI assistance (see above) is what made the extra scope fit in that time.
 
 ## Known limitations and next steps
 
