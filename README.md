@@ -37,6 +37,7 @@ NEXT_PUBLIC_BASE_PATH=/ClearLane-Auto npm run build
 | Homepage (Task 2) | `/` |
 | Campaign landing page (Task 1) | `/compare/age/` |
 | Blog article (Task 3) | `/blog/what-affects-your-car-insurance-rate/` |
+| Comparison details (after age + ZIP) | `/compare/details/` |
 
 Try the landing page with campaign parameters and the event log panel:
 `/compare/age/?utm_source=demo_ads&utm_campaign=age_test&click_id=abc123&debug=1`
@@ -48,6 +49,10 @@ Try the landing page with campaign parameters and the event log panel:
 | Homepage | [home-mobile.png](docs/screenshots/home-mobile.png) | [home-desktop.png](docs/screenshots/home-desktop.png) |
 | Campaign landing | [landing-mobile.png](docs/screenshots/landing-mobile.png) | [landing-desktop.png](docs/screenshots/landing-desktop.png) |
 | Article | [article-mobile.png](docs/screenshots/article-mobile.png) | [article-desktop.png](docs/screenshots/article-desktop.png) |
+
+Details flow: [make step (mobile)](docs/screenshots/details-mobile-make.png) ·
+[contact step (mobile)](docs/screenshots/details-mobile-contact.png) ·
+[results (desktop)](docs/screenshots/details-desktop-results.png)
 
 Form states (mobile): [ZIP validation](docs/screenshots/landing-mobile-zip-error.png) ·
 [request error](docs/screenshots/landing-mobile-request-error.png) ·
@@ -87,6 +92,20 @@ lib/
 - ZIP is a text input with `inputMode="numeric"` so leading zeros (e.g. `02134`) are preserved. Validation runs on
   submit and on blur, with specific messages for empty, non-numeric and wrong-length input, wired with
   `aria-invalid` and `aria-describedby`. Enter submits.
+
+### The rest of the comparison (`/compare/details/`)
+After a successful age + ZIP submission (which fires `comparison_started`), the success state shows for about a second
+and then continues to a one-question-per-screen flow in five sections: About you, Vehicle (year, make, model, add
+another up to 3), Coverage (insured now? for how long?), Driver (record, home, household drivers) and Contact (name,
+email, optional phone, consent). It ends with a summary and illustrative coverage ranges, clearly labelled as not quotes.
+
+- **Answers vs navigation look different on purpose.** Choice tiles (real radio buttons with a dot, arrow-key
+  navigation), dropdowns and text fields are white with square-ish corners. Continue is the teal gradient pill; Back is a
+  text link. Tiles never navigate on their own in this flow; the age tiles on the landing page do, as the brief requires.
+- **Back always works**, including from the first details step back to the landing page, where age and ZIP are restored.
+- Answers live in `sessionStorage` for the visit only. Name, email and phone are removed after the final submit.
+- Extra events: `details_step_completed` (step id only) and `details_completed` (request id only). No answers are logged.
+- To test the final submit's error state, add `?debug=1` and tick **Make next submission fail** before **See my comparison**.
 
 ### Mock submission
 - `submitComparison()` waits ~1.4 s, then resolves or rejects.

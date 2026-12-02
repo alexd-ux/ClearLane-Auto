@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 const NEXT_STEPS = [
   { icon: Icons.details, title: "Tell us two things", body: "Your age range and ZIP code. That’s all we need to begin." },
-  { icon: Icons.explore, title: "See options side by side", body: "We show options that fit your area, explained in plain language." },
+  { icon: Icons.explore, title: "See options side by side", body: "We help you explore options that may be available where you live, in plain language." },
   { icon: Icons.choose, title: "Decide on your terms", body: "Nothing changes unless you choose. You buy directly from the insurer." },
 ];
 
@@ -43,8 +43,7 @@ export default function CampaignLandingPage() {
               <p className="eyebrow eyebrow--light">Auto insurance comparison</p>
               <h1 className="display">Compare auto insurance options for your age.</h1>
               <p className="lead">
-                Insurers weigh age differently. Start with your age range and ZIP code, and we’ll help you see options that
-                fit where you are in life.
+                Insurers weigh age differently, so comparing could help you find a better price. Start with your age range and ZIP code.
               </p>
               <ul className="checklist">
                 <li>
@@ -86,7 +85,7 @@ export default function CampaignLandingPage() {
 
         <section className="section section--tint" id="example-rates" aria-labelledby="rates-heading">
           <div className="container">
-            <p className="eyebrow">Example rates by age</p>
+            <p className="eyebrow">Illustrative examples by age</p>
             <h2 className="section-title" id="rates-heading">
               How prices can change with age
             </h2>

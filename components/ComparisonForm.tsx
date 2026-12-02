@@ -1,8 +1,12 @@
 "use client";
 
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { track } from "@/lib/analytics";
-import { AGE_RANGES, LOWEST_EXAMPLE_RATE, type AgeRangeId } from "@/lib/content";
+import { loadAnswers, saveAnswers } from "@/lib/answers";
+import { withAttribution } from "@/lib/attribution";
+import { AGE_RANGES, LOWEST_EXAMPLE_RATE, ROUTES, type AgeRangeId } from "@/lib/content";
 import { submitComparison } from "@/lib/mockSubmit";
 import { useAttribution } from "@/lib/useAttribution";
 import { Icons } from "./Illustrations";
@@ -28,6 +32,17 @@ export function ComparisonForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [requestId, setRequestId] = useState<string | null>(null);
   const pending = useRef(false);
+  const router = useRouter();
+
+  // Coming back from the details page: restore the saved age and ZIP and reopen the ZIP step.
+  useEffect(() => {
+    const saved = loadAnswers();
+    if (saved.age) {
+      setAge(saved.age);
+      setZip(saved.zip ?? "");
+      setStep("zip");
+    }
+  }, []);
 
   const zipInputRef = useRef<HTMLInputElement>(null);
   const ageHeadingRef = useRef<HTMLHeadingElement>(null);
@@ -82,8 +97,11 @@ export function ComparisonForm() {
       });
       setRequestId(res.request_id);
       track("comparison_started", attribution, { request_id: res.request_id });
+      saveAnswers({ age, zip: zip.trim(), requestId: res.request_id });
       focusNext.current = "result";
       setStatus("success");
+      // Show the success state briefly, then continue to the rest of the comparison.
+      window.setTimeout(() => router.push(withAttribution(ROUTES.details, attribution)), 1200);
     } catch {
       focusNext.current = "error";
       setStatus("error"); // answers stay in state so "Try again" resubmits them unchanged
@@ -114,8 +132,8 @@ export function ComparisonForm() {
           </div>
           <h2 className="form-card__title">Your comparison has started</h2>
           <p>
-            Thanks! We’re matching options for drivers aged <strong>{ageLabel}</strong> near <strong>{zip}</strong>. Next,
-            you’ll see a short list of options to review at your own pace.
+            Thanks! Next, a few quick questions about your car and driving help narrow down options for drivers aged{" "}
+            <strong>{ageLabel}</strong> near <strong>{zip}</strong>.
           </p>
           <dl className="form-result__meta">
             <div>
@@ -123,8 +141,11 @@ export function ComparisonForm() {
               <dd>{requestId}</dd>
             </div>
           </dl>
-          <button type="button" className="btn btn--ghost" onClick={startOver}>
-            Start a new comparison
+          <Link href={withAttribution(ROUTES.details, attribution)} className="btn btn--primary btn--block">
+            Continue <Icons.arrow />
+          </Link>
+          <button type="button" className="link-button form-result__restart" onClick={startOver}>
+            Start over
           </button>
         </div>
       </div>
@@ -137,7 +158,7 @@ export function ComparisonForm() {
         <span className={`form-card__dot${step === "age" ? " is-active" : " is-done"}`} />
         <span className={`form-card__dot${step === "zip" ? " is-active" : ""}`} />
       </div>
-      <p className="form-card__step">Step {step === "age" ? 1 : 2} of 2</p>
+      <p className="form-card__step">Step 1 of 5 · About you</p>
 
       {step === "age" ? (
         <div role="group" aria-labelledby={ids.age}>
@@ -146,7 +167,7 @@ export function ComparisonForm() {
             What’s your age range?
           </h2>
           <p className="form-card__price">
-            Example rates from <strong>${LOWEST_EXAMPLE_RATE}/mo</strong>
+            Illustrative example: from <strong>${LOWEST_EXAMPLE_RATE}/mo</strong>
             <a href="#example-rates" className="form-card__asterisk" aria-label="About these illustrative example rates">
               *
             </a>
@@ -160,10 +181,8 @@ export function ComparisonForm() {
                 aria-pressed={age === range.id}
                 onClick={() => selectAge(range.id)}
               >
+                <span className="choice__dot" aria-hidden="true" />
                 <span className="age-option__label">{range.label}</span>
-                <span className="age-option__arrow" aria-hidden="true">
-                  <Icons.arrow />
-                </span>
               </button>
             ))}
           </div>
@@ -178,7 +197,7 @@ export function ComparisonForm() {
               Change<span className="visually-hidden"> age range</span>
             </button>
           </div>
-          <p className="form-card__kicker">Last step</p>
+          <p className="form-card__kicker">Your location</p>
           <h2 className="form-card__title">
             <label htmlFor={ids.zip}>Where do you keep your car?</label>
           </h2>
@@ -223,7 +242,7 @@ export function ComparisonForm() {
           <button type="submit" className="btn btn--primary btn--block btn--lg" disabled={submitting}>
             {submitting ? (
               <>
-                <span className="spinner" aria-hidden="true" /> Finding your options…
+                <span className="spinner" aria-hidden="true" /> Starting your comparison…
               </>
             ) : status === "error" ? (
               "Try again"
@@ -235,7 +254,7 @@ export function ComparisonForm() {
             {submitting ? "Submitting, please wait." : ""}
           </p>
           <p className="fine-print form-card__privacy">
-            <Icons.lock /> Free to compare. No phone number or email needed to start.
+            <Icons.lock /> Free to compare. No phone or email needed to start. ClearLane is a comparison service, not an insurer.
           </p>
         </form>
       )}

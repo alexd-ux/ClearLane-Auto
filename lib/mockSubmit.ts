@@ -55,3 +55,22 @@ export async function submitComparison(payload: ComparisonPayload, delayMs = 140
   }
   return { request_id: `CL-${Math.random().toString(36).slice(2, 8).toUpperCase()}` };
 }
+
+export interface DetailsPayload {
+  request_id?: string;
+  answers: Record<string, unknown>;
+  attribution: Attribution;
+  submitted_at: string;
+}
+
+/** Simulated final submission of the details flow. To test the error state, tick "Make next submission fail" in the ?debug=1 panel. */
+export async function submitDetails(payload: DetailsPayload, delayMs = 1400): Promise<ComparisonResponse> {
+  // eslint-disable-next-line no-console
+  console.log("[mock submit] details payload", payload);
+  await new Promise((resolve) => setTimeout(resolve, delayMs));
+  if (forceNextFailure) {
+    forceNextFailure = false;
+    throw new MockSubmitError("We couldn't reach our comparison service.");
+  }
+  return { request_id: payload.request_id ?? `CL-${Math.random().toString(36).slice(2, 8).toUpperCase()}` };
+}

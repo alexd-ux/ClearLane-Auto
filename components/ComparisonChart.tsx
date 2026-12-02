@@ -22,7 +22,7 @@ interface Row {
 
 const ROWS: Row[] = [
   {
-    feature: "Options from more than one insurer",
+    feature: "Helps you weigh more than one option",
     detail: "Going direct shows one company’s prices",
     clearlane: "yes",
     direct: "no",

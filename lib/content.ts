@@ -4,6 +4,7 @@
 export const ROUTES = {
   home: "/",
   compare: "/compare/age/",
+  details: "/compare/details/",
   article: "/blog/what-affects-your-car-insurance-rate/",
 } as const;
 

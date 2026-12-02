@@ -6,7 +6,7 @@
 
 import type { Attribution } from "./attribution";
 
-export type EventName = "age_selected" | "comparison_started";
+export type EventName = "age_selected" | "comparison_started" | "details_step_completed" | "details_completed";
 
 export interface TrackedEvent {
   name: EventName;

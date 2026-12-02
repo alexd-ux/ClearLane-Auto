@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 const STEPS = [
   { icon: Icons.details, title: "Share a few details", body: "Start with your age range and ZIP code. No phone number or email needed to begin." },
-  { icon: Icons.explore, title: "Explore your options", body: "See options that apply where you live, with coverage explained in everyday words." },
+  { icon: Icons.explore, title: "Explore your options", body: "Explore options that may be available where you live, with coverage explained in everyday words." },
   { icon: Icons.choose, title: "Choose what fits", body: "Take your time. If something fits, you buy directly from the insurer. If not, nothing changes." },
 ];
 
@@ -48,8 +48,7 @@ export default function HomePage() {
                 <p className="eyebrow eyebrow--light">Auto insurance, explained</p>
                 <h1 className="display">A clearer road to your next policy.</h1>
                 <p className="lead">
-                  Car insurance shopping can feel like a maze. ClearLane lays your options out in plain language, so you
-                  can compare with confidence and choose what fits.
+                  Some drivers find a lower price when they compare at renewal. ClearLane helps you explore your options in plain language, so you can choose what fits.
                 </p>
                 <div className="hero__actions">
                   <CompareLink className="btn btn--primary btn--lg">Compare my options</CompareLink>
