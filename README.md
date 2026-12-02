@@ -154,29 +154,6 @@ Watch the funnel steps (visit → age_selected → comparison_started) to see wh
 insurer** (or a referral accepted). This guards against a variation that only produces more low-intent starts. In
 this build, the closest measurable proxy is `details_completed ÷ comparison_started`.
 
-## A/B testing roadmap
-
-The brief asks how to test the landing-page variation (above). This roadmap goes further: the tests to run next, in
-priority order, one at a time on the campaign landing page unless noted. Each runs as a 50/50 split by visitor, with
-the sample size fixed in advance from the baseline rate and a minimum detectable effect, for at least two full weeks.
-Results are segmented by device and `utm_source`.
-
-**Primary metric for all tests:** `comparison_started ÷ landing visits`, unless a test targets the details flow.
-**Standing guardrails:** `details_completed ÷ comparison_started` (lead completeness), ZIP validation error rate,
-request error rate, and mobile vs desktop split. A variant that lifts the primary metric but drops a guardrail is not a win.
-
-| Priority | Hypothesis | Control vs variant | Primary metric | Extra guardrail |
-| --- | --- | --- | --- | --- |
-| 1 | The redesigned landing page starts more comparisons than the original reference layout | Original page vs this variation (the brief's test) | Comparison starts ÷ visits | Downstream completion |
-| 2 | Seeing an illustrative price up front gives people a reason to start | Form card without vs with "Illustrative example: from $109/mo" | `age_selected ÷ visits` | Comparison starts; any complaints about price |
-| 3 | A side-by-side chart answers "why use a comparison service?" | Landing page without vs with the comparison chart | Comparison starts ÷ visits | Scroll depth to the form |
-| 4 | Removing navigation keeps ad traffic focused | Full site header vs a logo-only header on the landing page | Comparison starts ÷ visits | Exits to other pages |
-| 5 | People in the hero feel more relatable than scenery for drivers aged 35–65 | Aerial road vs a couple photo behind the form | `age_selected ÷ visits` | Mobile load time of the hero |
-| 6 | Fewer questions raise completion without hurting lead quality | Details flow with 6 questions vs 4 (drop record and home) | `details_completed ÷ comparison_started` | Lead acceptance by insurers or agents (offline) |
-| 7 | Tapping an answer to move on is faster than tapping Continue | Continue button vs auto-advance on single-choice steps | `details_completed ÷ comparison_started` | Back-button use, error rate |
-
-Tests 2 to 5 all compete for the same landing traffic, so they run one after another, not at the same time.
-
 ## Task 2: Reference choices
 
 Two ideas adapted from the approachable-insurance references (adapted to ClearLane's own colours, wordmark and copy):
@@ -278,7 +255,7 @@ further on purpose, and each addition is logged with its reasoning in the proces
 
 - A full multi-step comparison flow after age and ZIP (`/compare/details/`). The brief's metric and events are unchanged.
 - A "simpler way to compare" chart, illustrative example rates, and a hedged-messaging pass.
-- An audience persona, a photography pipeline with art-directed crops, a negative-space logo, and an A/B testing roadmap.
+- An audience persona, a photography pipeline with art-directed crops, and a negative-space logo.
 
 ## Time spent
 
