@@ -9,6 +9,7 @@ import { withAttribution } from "@/lib/attribution";
 import { AGE_RANGES, LOWEST_EXAMPLE_RATE, ROUTES, type AgeRangeId } from "@/lib/content";
 import { submitComparison } from "@/lib/mockSubmit";
 import { useAttribution } from "@/lib/useAttribution";
+import { FlowProgress } from "./FlowProgress";
 import { Icons } from "./Illustrations";
 
 type Step = "age" | "zip";
@@ -154,11 +155,7 @@ export function ComparisonForm() {
 
   return (
     <div className="form-card" id="start">
-      <div className="form-card__progress" aria-hidden="true">
-        <span className={`form-card__dot${step === "age" ? " is-active" : " is-done"}`} />
-        <span className={`form-card__dot${step === "zip" ? " is-active" : ""}`} />
-      </div>
-      <p className="form-card__step">Step 1 of 5 · About you</p>
+      <FlowProgress fills={[step === "age" ? 0 : 0.5, 0, 0, 0, 0]} current={0} />
 
       {step === "age" ? (
         <div role="group" aria-labelledby={ids.age}>

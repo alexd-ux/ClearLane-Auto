@@ -196,6 +196,8 @@ ol {
   font-weight: 800;
   font-size: 18px;
   line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
   transition: background-position 0.3s, background 0.15s, color 0.15s, border-color 0.15s, transform 0.15s, box-shadow 0.15s;
@@ -208,9 +210,13 @@ ol {
   opacity: 0.75;
 }
 .btn--primary {
+  /* The gradient is painted from the border edge and never tiles, so no seam shows on the left. */
   background: var(--teal-grad);
-  background-size: 140% 140%;
+  background-origin: border-box;
+  background-repeat: no-repeat;
+  background-size: 160% 100%;
   background-position: 0% 50%;
+  border-color: transparent;
   color: #fff;
   text-shadow: 0 1px 1px rgba(6, 80, 78, 0.35);
   box-shadow: var(--teal-glow);
@@ -2439,4 +2445,115 @@ ol {
   .form-card__price strong {
     font-size: 16px;
   }
+}
+
+/* Narrow containers (article sidebar, small cards): smaller label instead of wrapping. */
+.sidebar-cta .btn {
+  font-size: 16px;
+  padding-left: 14px;
+  padding-right: 14px;
+}
+
+/* Final CTA bands with a photo under a navy scrim */
+.cta-band--photo {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: var(--s8) var(--s5);
+  background-image: none;
+}
+.cta-band__photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.cta-band--photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(70% 90% at 50% 50%, rgba(20, 33, 61, 0.86) 0%, rgba(20, 33, 61, 0.72) 60%, rgba(20, 33, 61, 0.55) 100%);
+}
+.cta-band--photo p {
+  color: #e8eef8;
+  max-width: 52ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---------- Flow progress (labelled sections, fills per question) ---------- */
+.flow-progress {
+  margin-bottom: var(--s5);
+}
+.flow-progress__list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+.flow-progress__track {
+  display: block;
+  height: 6px;
+  border-radius: 6px;
+  background: var(--mint);
+  overflow: hidden;
+}
+.flow-progress__fill {
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+  background: var(--teal-grad);
+  transition: width 0.35s ease;
+}
+.flow-progress__label {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.flow-progress .is-current .flow-progress__label {
+  color: var(--teal);
+}
+.flow-progress .is-done .flow-progress__label {
+  color: var(--navy-2);
+}
+@media (max-width: 420px) {
+  .flow-progress__list {
+    gap: 4px;
+  }
+  .flow-progress__label {
+    font-size: 10.5px;
+  }
+}
+.form-card .flow-progress {
+  margin-bottom: var(--s4);
+}
+
+/* Back and Continue sit side by side; Back stays a quiet text link (navigation, not an answer). */
+.wizard__nav {
+  justify-content: space-between;
+  flex-wrap: nowrap;
+}
+.wizard__nav .wizard__back {
+  margin: 0;
+  flex: none;
+}
+@media (max-width: 599px) {
+  .wizard__continue {
+    width: auto;
+    flex: 1;
+    min-width: 0;
+  }
+}
+.choice-followup {
+  margin-top: var(--s4);
+}
+.wordmark__lane {
+  stroke: var(--teal-bright);
+  stroke-width: 2.2;
+  fill: none;
 }

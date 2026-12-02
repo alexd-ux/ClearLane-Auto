@@ -137,10 +137,11 @@ export default function HomePage() {
 
         <section className="section" aria-labelledby="final-heading">
           <div className="container">
-            <div className="cta-band">
-              <h2 id="final-heading">See what’s out there for you.</h2>
-              <p>Two quick details to start. No obligation to switch.</p>
-              <CompareLink className="btn btn--light btn--lg">Compare my options</CompareLink>
+            <div className="cta-band cta-band--photo">
+              <Photo name="cta-home" alt="" decorative sizes="(min-width: 1200px) 1150px, 100vw" brief="couple by their car" className="cta-band__photo" />
+              <h2 id="final-heading">Could you be paying less?</h2>
+              <p>Comparing is often the quickest way to find out. Two quick details to start, no obligation to switch.</p>
+              <CompareLink className="btn btn--primary btn--lg">Compare my options</CompareLink>
             </div>
           </div>
         </section>

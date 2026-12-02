@@ -138,7 +138,8 @@ export default function CampaignLandingPage() {
 
         <section className="section" aria-labelledby="final-heading">
           <div className="container">
-            <div className="cta-band">
+            <div className="cta-band cta-band--photo">
+              <Photo name="cta-landing" alt="" decorative sizes="(min-width: 1200px) 1150px, 100vw" brief="road ahead" className="cta-band__photo" />
               <h2 id="final-heading">Ready when you are.</h2>
               <p>Pick your age range to start. It takes about a minute.</p>
               <a href="#start" className="btn btn--primary btn--lg">

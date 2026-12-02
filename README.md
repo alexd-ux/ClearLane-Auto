@@ -95,13 +95,17 @@ lib/
 
 ### The rest of the comparison (`/compare/details/`)
 After a successful age + ZIP submission (which fires `comparison_started`), the success state shows for about a second
-and then continues to a one-question-per-screen flow in five sections: About you, Vehicle (year, make, model, add
-another up to 3), Coverage (insured now? for how long?), Driver (record, home, household drivers) and Contact (name,
-email, optional phone, consent). It ends with a summary and illustrative coverage ranges, clearly labelled as not quotes.
+and then continues to a one-question-per-screen flow, trimmed to the questions that qualify a lead: vehicle year, make,
+model (picked from a list of popular models per make, or typed after choosing Other), whether they're insured now,
+at-fault accidents or tickets in the last 3 years, own or rent, and contact details (name, email, optional phone,
+consent). It ends with a summary and illustrative coverage ranges, clearly labelled as not quotes.
+
+A shared progress bar labels the five sections (About you, Vehicle, Coverage, Driver, Contact) and fills a little on
+every question, so there's no "Step 2 of 5" text that stays put across several screens.
 
 - **Answers vs navigation look different on purpose.** Choice tiles (real radio buttons with a dot, arrow-key
   navigation), dropdowns and text fields are white with square-ish corners. Continue is the teal gradient pill; Back is a
-  text link. Tiles never navigate on their own in this flow; the age tiles on the landing page do, as the brief requires.
+  text link that sits right beside it. Tiles never navigate on their own in this flow; the age tiles on the landing page do, as the brief requires.
 - **Back always works**, including from the first details step back to the landing page, where age and ZIP are restored.
 - Answers live in `sessionStorage` for the visit only. Name, email and phone are removed after the final submit.
 - Extra events: `details_step_completed` (step id only) and `details_completed` (request id only). No answers are logged.
@@ -173,6 +177,11 @@ shares the site header for consistency; a header with no navigation is a good A/
 - **Type:** Figtree, a rounded geometric sans that feels friendly without being childish. One type scale for all pages.
 - **Photography:** real-world photos (people 35–65 and their cars, open roads) instead of illustrations, closer to what
   drivers expect from an insurance brand. See the shot list below.
+- **Logo:** a negative-space mark. The road is cut out of the rounded tile (even-odd fill), so the page shows through it
+  and only the lane dashes are drawn. It works on the warm header and the navy footer, and as the favicon.
+- **Buttons:** the primary gradient is painted from the border edge and never repeats, so no hard seam shows on the
+  left, and labels never wrap.
+- **Final CTAs:** photo backgrounds under a navy scrim, with the text centred over the darkest part.
 - **Reused components:** `CompareLink`, `Accordion`, `ArticleCards`, `Footer`, `Wordmark`, the step cards, buttons, callouts.
 
 ## Photography

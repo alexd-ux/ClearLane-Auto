@@ -9,50 +9,58 @@ import { withAttribution } from "@/lib/attribution";
 import { AGE_RANGES, ROUTES } from "@/lib/content";
 import { submitDetails } from "@/lib/mockSubmit";
 import { useAttribution } from "@/lib/useAttribution";
+import { FlowProgress, FLOW_SECTIONS } from "./FlowProgress";
 import { Icons } from "./Illustrations";
 
 /**
  * The rest of the comparison, after age + ZIP (which happen on the landing page and fire
- * comparison_started). One question per screen, grouped into five sections.
+ * comparison_started). One question per screen, trimmed to the questions that qualify a lead:
+ * vehicle (year, make, model), whether they're insured now, driving record, home ownership, contact.
  *
  * Design rule: things you ANSWER (choice tiles with a radio dot, dropdowns, text fields) look
  * nothing like things that MOVE you through the form (the gradient "Continue" pill and the
  * "Back" text link). Choice tiles are real radio buttons, so arrow keys work.
  */
 
-type StepId =
-  | "vyear"
-  | "vmake"
-  | "vmodel"
-  | "vmore"
-  | "insured"
-  | "insuredLength"
-  | "record"
-  | "home"
-  | "drivers"
-  | "contact";
+type StepId = "vyear" | "vmake" | "vmodel" | "insured" | "record" | "home" | "contact";
 
 interface Position {
   id: StepId;
   vehicle: number;
 }
 
-const SECTIONS = ["About you", "Vehicle", "Coverage", "Driver", "Contact"];
-const SECTION_OF: Record<StepId, number> = {
-  vyear: 1,
-  vmake: 1,
-  vmodel: 1,
-  vmore: 1,
-  insured: 2,
-  insuredLength: 2,
-  record: 3,
-  home: 3,
-  drivers: 3,
-  contact: 4,
-};
-const MAX_VEHICLES = 3;
+/** Question order and the progress-bar section each belongs to (0 = About you, done on the landing page). */
+const ORDER: StepId[] = ["vyear", "vmake", "vmodel", "insured", "record", "home", "contact"];
+const SECTION_OF: Record<StepId, number> = { vyear: 1, vmake: 1, vmodel: 1, insured: 2, record: 3, home: 3, contact: 4 };
+
+function progressFills(step: StepId | "done"): number[] {
+  const fills = [1, 0, 0, 0, 0];
+  if (step === "done") return [1, 1, 1, 1, 1];
+  const idx = ORDER.indexOf(step);
+  for (let sec = 1; sec < FLOW_SECTIONS.length; sec++) {
+    const inSec = ORDER.filter((id) => SECTION_OF[id] === sec);
+    const answered = inSec.filter((id) => ORDER.indexOf(id) < idx).length;
+    fills[sec] = answered / inSec.length;
+  }
+  return fills;
+}
+
 const YEARS = Array.from({ length: 2027 - 1995 + 1 }, (_, i) => String(2027 - i)).concat("1994 or older");
 const MAKES = ["Chevrolet", "Ford", "Honda", "Hyundai", "Jeep", "Kia", "Nissan", "Subaru", "Toyota", "Other"];
+
+/** Popular models per make, so most people can tap instead of type. "Other" opens a text field. */
+const MODELS: Record<string, string[]> = {
+  Chevrolet: ["Equinox", "Malibu", "Silverado", "Tahoe", "Traverse", "Trax"],
+  Ford: ["Escape", "Explorer", "F-150", "Focus", "Fusion", "Mustang"],
+  Honda: ["Accord", "Civic", "CR-V", "HR-V", "Odyssey", "Pilot"],
+  Hyundai: ["Elantra", "Kona", "Santa Fe", "Sonata", "Tucson"],
+  Jeep: ["Cherokee", "Compass", "Grand Cherokee", "Wrangler"],
+  Kia: ["Forte", "Optima / K5", "Sorento", "Soul", "Sportage", "Telluride"],
+  Nissan: ["Altima", "Frontier", "Pathfinder", "Rogue", "Sentra"],
+  Subaru: ["Crosstrek", "Forester", "Impreza", "Outback"],
+  Toyota: ["Camry", "Corolla", "Highlander", "RAV4", "Tacoma", "Tundra"],
+};
+const OTHER_MODEL = "__other__";
 
 interface Option {
   value: string;
@@ -61,18 +69,9 @@ interface Option {
 }
 
 const CHOICES: Partial<Record<StepId, Option[]>> = {
-  vmore: [
-    { value: "yes", label: "Yes, add another vehicle" },
-    { value: "no", label: "No, just this one" },
-  ],
   insured: [
     { value: "yes", label: "Yes, I’m insured now" },
     { value: "no", label: "No, not right now" },
-  ],
-  insuredLength: [
-    { value: "under-1", label: "Less than 1 year" },
-    { value: "1-3", label: "1 to 3 years" },
-    { value: "3-plus", label: "More than 3 years" },
   ],
   record: [
     { value: "none", label: "None" },
@@ -83,11 +82,6 @@ const CHOICES: Partial<Record<StepId, Option[]>> = {
     { value: "own", label: "I own my home" },
     { value: "rent", label: "I rent" },
     { value: "other", label: "Something else" },
-  ],
-  drivers: [
-    { value: "1", label: "Just me" },
-    { value: "2", label: "2 drivers" },
-    { value: "3-plus", label: "3 or more" },
   ],
 };
 
@@ -183,6 +177,7 @@ export function DetailsWizard() {
   const [error, setError] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "error" | "done">("idle");
   const [requestId, setRequestId] = useState<string | undefined>();
+  const [otherModel, setOtherModel] = useState(false);
   const pending = useRef(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const firstRender = useRef(true);
@@ -242,37 +237,22 @@ export function DetailsWizard() {
     switch (pos.id) {
       case "vyear":
         if (!vehicle.year) return need("vyear", "Choose the year your vehicle was made.");
-        return { id: "vmake", vehicle: pos.vehicle };
+        return { id: "vmake", vehicle: 0 };
       case "vmake":
-        if (!vehicle.make) return need("vmake", "Choose a make, or pick Other and type it in.");
-        return { id: "vmodel", vehicle: pos.vehicle };
+        if (!vehicle.make) return need("vmake", "Choose a make, or pick Other.");
+        return { id: "vmodel", vehicle: 0 };
       case "vmodel":
-        if (!vehicle.model.trim()) return need("vmodel", "Enter the model, for example Civic or F-150.");
-        if (vehicles.length >= MAX_VEHICLES) return { id: "insured", vehicle: pos.vehicle };
-        return { id: "vmore", vehicle: pos.vehicle };
-      case "vmore": {
-        const more = answers.moreVehicles?.[pos.vehicle];
-        if (!more) return need("vmore", "Choose one option to continue.");
-        if (more === "yes") return { id: "vyear", vehicle: pos.vehicle + 1 };
-        // Answering "no" drops any extra vehicles entered earlier and then removed.
-        if (vehicles.length > pos.vehicle + 1) update({ vehicles: vehicles.slice(0, pos.vehicle + 1) });
-        return { id: "insured", vehicle: pos.vehicle };
-      }
+        if (!vehicle.model.trim()) return need("vmodel", otherModel || !MODELS[vehicle.make] ? "Type the model, for example Jetta." : "Choose a model, or pick Other and type it in.");
+        return { id: "insured", vehicle: 0 };
       case "insured":
         if (!answers.insured) return need("insured", "Choose one option to continue.");
-        return { id: answers.insured === "yes" ? "insuredLength" : "record", vehicle: pos.vehicle };
-      case "insuredLength":
-        if (!answers.insuredLength) return need("insuredLength", "Choose one option to continue.");
-        return { id: "record", vehicle: pos.vehicle };
+        return { id: "record", vehicle: 0 };
       case "record":
         if (!answers.record) return need("record", "Choose one option to continue.");
-        return { id: "home", vehicle: pos.vehicle };
+        return { id: "home", vehicle: 0 };
       case "home":
         if (!answers.home) return need("home", "Choose one option to continue.");
-        return { id: "drivers", vehicle: pos.vehicle };
-      case "drivers":
-        if (!answers.drivers) return need("drivers", "Choose one option to continue.");
-        return { id: "contact", vehicle: pos.vehicle };
+        return { id: "contact", vehicle: 0 };
       default:
         return null;
     }
@@ -348,8 +328,8 @@ export function DetailsWizard() {
   }
 
   const section = SECTION_OF[pos.id];
+  const fills = progressFills(pos.id);
   const headingId = `${uid}-q`;
-  const vLabel = vehicles.length > 1 || pos.vehicle > 0 ? `Vehicle ${pos.vehicle + 1}: ` : "";
   const submitting = status === "submitting";
 
   let title = "";
@@ -358,7 +338,7 @@ export function DetailsWizard() {
 
   switch (pos.id) {
     case "vyear":
-      title = `${vLabel}What year is your vehicle?`;
+      title = "What year is your vehicle?";
       body = (
         <Field id={`${uid}-year`} label="Model year" error={error.vyear}>
           <select
@@ -380,7 +360,7 @@ export function DetailsWizard() {
       );
       break;
     case "vmake":
-      title = `${vLabel}What make is it?`;
+      title = "What make is it?";
       body = (
         <>
           <ChoiceTiles
@@ -388,64 +368,67 @@ export function DetailsWizard() {
             labelledBy={headingId}
             options={MAKES.map((m) => ({ value: m, label: m }))}
             value={vehicle.make || undefined}
-            onChange={(v) => setVehicle({ make: v })}
+            onChange={(v) => {
+              if (v !== vehicle.make) {
+                setOtherModel(false);
+                setVehicle({ make: v, model: "" });
+              }
+            }}
             error={error.vmake}
           />
         </>
       );
       break;
-    case "vmodel":
-      title = `${vLabel}Which model?`;
-      lead = vehicle.make && vehicle.make !== "Other" ? `${vehicle.year} ${vehicle.make}` : undefined;
+    case "vmodel": {
+      title = "Which model?";
+      lead = [vehicle.year, vehicle.make !== "Other" ? vehicle.make : ""].filter(Boolean).join(" ") || undefined;
+      const list = MODELS[vehicle.make];
+      const customModel = !!vehicle.model && !!list && !list.includes(vehicle.model);
+      const typing = !list || otherModel || customModel;
       body = (
-        <Field
-          id={`${uid}-model`}
-          label={vehicle.make === "Other" ? "Make and model" : "Model"}
-          hint={vehicle.make === "Other" ? "For example: Volkswagen Jetta" : "For example: Civic, Camry or F-150"}
-          error={error.vmodel}
-        >
-          <input
-            id={`${uid}-model`}
-            className={`input input--text${error.vmodel ? " input--error" : ""}`}
-            value={vehicle.model}
-            autoComplete="off"
-            onChange={(e) => setVehicle({ model: e.target.value })}
-            aria-invalid={!!error.vmodel}
-            aria-describedby={describedBy(`${uid}-model`, "hint", error.vmodel)}
-          />
-        </Field>
+        <>
+          {list && (
+            <ChoiceTiles
+              name="vmodel"
+              labelledBy={headingId}
+              options={[...list.map((m) => ({ value: m, label: m })), { value: OTHER_MODEL, label: "Other" }]}
+              value={typing ? OTHER_MODEL : list.includes(vehicle.model) ? vehicle.model : undefined}
+              onChange={(v) => {
+                if (v === OTHER_MODEL) {
+                  setOtherModel(true);
+                  setVehicle({ model: "" });
+                } else {
+                  setOtherModel(false);
+                  setVehicle({ model: v });
+                }
+              }}
+              error={typing ? undefined : error.vmodel}
+            />
+          )}
+          {typing && (
+            <div className={list ? "choice-followup" : undefined}>
+              <Field id={`${uid}-model`} label={vehicle.make === "Other" ? "Make and model" : "Model"} hint={vehicle.make === "Other" ? "For example: Volkswagen Jetta" : "Type your model"} error={error.vmodel}>
+                <input
+                  id={`${uid}-model`}
+                  className={`input input--text${error.vmodel ? " input--error" : ""}`}
+                  value={vehicle.model}
+                  autoComplete="off"
+                  onChange={(e) => setVehicle({ model: e.target.value })}
+                  aria-invalid={!!error.vmodel}
+                  aria-describedby={describedBy(`${uid}-model`, "hint", error.vmodel)}
+                />
+              </Field>
+            </div>
+          )}
+        </>
       );
       break;
-    case "vmore":
-      title = "Do you want to add another vehicle?";
-      lead = "Some insurers offer a discount for insuring more than one vehicle.";
-      body = (
-        <ChoiceTiles
-          name="vmore"
-          labelledBy={headingId}
-          options={CHOICES.vmore!}
-          value={answers.moreVehicles?.[pos.vehicle]}
-          onChange={(v) => {
-            const more = [...(answers.moreVehicles ?? [])];
-            more[pos.vehicle] = v;
-            update({ moreVehicles: more });
-          }}
-          error={error.vmore}
-        />
-      );
-      break;
+    }
     case "insured":
       title = "Do you have car insurance right now?";
       lead = "Either answer is fine. It helps show which options may apply.";
       body = (
         <ChoiceTiles name="insured" labelledBy={headingId} options={CHOICES.insured!} value={answers.insured} onChange={(v) => update({ insured: v as "yes" | "no" })} error={error.insured} />
-      );
-      break;
-    case "insuredLength":
-      title = "How long have you been continuously insured?";
-      lead = "Some insurers take continuous coverage into account.";
-      body = (
-        <ChoiceTiles name="insuredLength" labelledBy={headingId} options={CHOICES.insuredLength!} value={answers.insuredLength} onChange={(v) => update({ insuredLength: v })} error={error.insuredLength} />
       );
       break;
     case "record":
@@ -456,10 +439,6 @@ export function DetailsWizard() {
       title = "Do you own or rent your home?";
       lead = "Some insurers offer discounts for homeowners or for bundling policies.";
       body = <ChoiceTiles name="home" labelledBy={headingId} options={CHOICES.home!} value={answers.home} onChange={(v) => update({ home: v })} error={error.home} />;
-      break;
-    case "drivers":
-      title = "How many drivers are in your household?";
-      body = <ChoiceTiles name="drivers" labelledBy={headingId} options={CHOICES.drivers!} value={answers.drivers} onChange={(v) => update({ drivers: v })} error={error.drivers} />;
       break;
     case "contact":
       title = "Where should we send your options?";
@@ -499,23 +478,9 @@ export function DetailsWizard() {
 
   return (
     <div className="wizard">
-      <ol className="wizard__progress" aria-label={`Section ${section + 1} of ${SECTIONS.length}: ${SECTIONS[section]}`}>
-        {SECTIONS.map((s, i) => (
-          <li key={s} className={i < section ? "is-done" : i === section ? "is-current" : undefined} aria-hidden="true">
-            <span className="wizard__bar" />
-            <span className="wizard__label">{s}</span>
-          </li>
-        ))}
-      </ol>
+      <FlowProgress fills={fills} current={section} />
 
       <form onSubmit={onContinue} noValidate aria-busy={submitting} className="wizard__form">
-        <button type="button" className="wizard__back" onClick={back} disabled={submitting}>
-          <span aria-hidden="true">←</span> Back
-        </button>
-
-        <p className="wizard__step">
-          Step {section + 1} of {SECTIONS.length} · {SECTIONS[section]}
-        </p>
         <h1 className="wizard__title" id={headingId} ref={headingRef} tabIndex={-1}>
           {title}
         </h1>
@@ -531,6 +496,9 @@ export function DetailsWizard() {
         )}
 
         <div className="wizard__nav">
+          <button type="button" className="wizard__back" onClick={back} disabled={submitting}>
+            <span aria-hidden="true">←</span> Back
+          </button>
           <button type="submit" className="btn btn--primary btn--lg wizard__continue" disabled={submitting}>
             {submitting ? (
               <>
@@ -583,6 +551,7 @@ function Results({
 
   return (
     <div className="wizard wizard--results">
+      <FlowProgress fills={progressFills("done")} current={FLOW_SECTIONS.length - 1} />
       <div className="form-result__icon" aria-hidden="true">
         <Icons.check />
       </div>

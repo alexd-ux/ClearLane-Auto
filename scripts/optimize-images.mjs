@@ -51,6 +51,21 @@ const PHOTOS = {
     focus: [0.5, 0.6],
     mobile: { ratio: [4, 3], widths: [640, 960], focus: [0.58, 0.4] },
   },
+  // Final call-to-action bands: photo under a strong navy scrim, text centred.
+  "cta-home": {
+    src: "aerial-view-of-a-modern-car-driving-through-a-lush-2026-09-25-05-54-50-utc.jpg",
+    ratio: [3, 1],
+    widths: [1280, 1920],
+    focus: [0.45, 0.4],
+    mobile: { ratio: [1, 1], widths: [640, 960], focus: [0.42, 0.42] },
+  },
+  "cta-landing": {
+    src: "scenic-coastal-drive-along-the-norwegian-countrysi-2026-09-24-19-55-39-utc.jpg",
+    ratio: [3, 1],
+    widths: [1280, 1920],
+    focus: [0.45, 0.45],
+    mobile: { ratio: [1, 1], widths: [640, 960], focus: [0.35, 0.5] },
+  },
   "card-rate-factors": {
     src: "car-driving-through-a-dense-forest-road-2026-09-24-14-56-16-utc.jpg",
     ratio: [16, 9],
