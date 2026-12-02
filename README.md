@@ -179,7 +179,7 @@ Photos go through a small build step because a static export can't use Next.js's
 | `card-deductibles` | Resource card 2 | Waterfront road at sunset | 480, 800 px, 16:9 |
 | `card-shopping-around` | Resource card 3 | Car at a bend in a country road | 480, 800 px, 16:9 |
 
-The 18 optimised files total about 2.5 MB, against roughly 108 MB of originals. Every non-decorative photo has alt text
+The 30 optimised files (WebP and JPEG) total about 3 MB, against roughly 108 MB of originals; a visitor downloads one size of one format per photo, typically 30–200 KB each. Every non-decorative photo has alt text
 describing what it shows.
 
 ## Verification notes
