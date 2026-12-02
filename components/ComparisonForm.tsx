@@ -145,7 +145,7 @@ export function ComparisonForm() {
       {step === "age" ? (
         <div role="group" aria-labelledby={ids.age}>
           <p className="time-chip">
-            <Icons.clock /> Choose your age range. About 2 minutes in total.
+            <Icons.clock /> About 2 mins to complete
           </p>
           <div className="age-grid">
             {AGE_RANGES.map((range) => (
