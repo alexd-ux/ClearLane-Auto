@@ -23,6 +23,9 @@ export const LOWEST_EXAMPLE_RATE = Math.min(...AGE_RANGES.map((a) => a.exampleMo
 export const RATE_DISCLAIMER =
   "Illustrative example rates for a single driver with a clean record and one vehicle. Not a quote or an offer. Your actual rate depends on your details and the insurer.";
 
+/** Window event a final-CTA age picker sends so the landing form opens its ZIP step. */
+export const AGE_PICK_EVENT = "clearlane:age-picked";
+
 export type AgeRangeId = (typeof AGE_RANGES)[number]["id"];
 
 export interface Faq {

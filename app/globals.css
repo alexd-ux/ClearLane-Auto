@@ -2720,3 +2720,110 @@ ol {
 .wizard-placeholder {
   min-height: 560px;
 }
+
+/* Landing form: price line above the card, title inside */
+.lp-hero__form {
+  display: grid;
+  gap: var(--s3);
+}
+.price-callout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 0;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+}
+.price-callout strong {
+  font-size: 26px;
+  font-weight: 800;
+  color: #7ff0e0;
+}
+.price-callout__note {
+  font-size: 13px;
+  font-weight: 600;
+  color: #c9d3e6;
+}
+.price-callout__note:hover {
+  color: #fff;
+}
+.form-card__title--lead {
+  font-size: clamp(24px, 2.4vw, 30px);
+  line-height: 1.15;
+  margin-bottom: var(--s2);
+}
+.age-option__unit {
+  font-size: 0.7em;
+  font-weight: 600;
+  color: var(--muted);
+}
+.lp-hero .display {
+  font-size: clamp(30px, 4.2vw, 50px);
+}
+
+/* Age picker inside final CTA bands */
+.cta-ages__label {
+  font-weight: 700;
+  color: #fff !important;
+  margin-bottom: var(--s3) !important;
+}
+.cta-ages__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--s3);
+  max-width: 640px;
+  margin: 0 auto;
+}
+@media (min-width: 700px) {
+  .cta-ages__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.cta-age {
+  min-height: 60px;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  background: #fff;
+  color: var(--navy);
+  font: inherit;
+  font-size: 20px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, transform 0.15s;
+}
+.cta-age:hover {
+  background: var(--mint);
+  border-color: var(--teal-bright);
+  transform: translateY(-1px);
+}
+.cta-age:focus-visible {
+  box-shadow: 0 0 0 3px var(--navy), 0 0 0 6px #fff;
+}
+.form-card__title--step {
+  font-size: 20px;
+}
+.lp-hero p.display {
+  color: #fff;
+}
+.age-option__label {
+  white-space: nowrap;
+}
+@media (max-width: 599px) {
+  .age-option {
+    font-size: 18px;
+    padding: 0 var(--s3);
+    gap: var(--s2);
+  }
+  .lp-hero .lead {
+    display: none; /* keeps the form near the top on phones; the headline already makes the point */
+  }
+  .lp-hero p.display {
+    font-size: 28px;
+    margin-bottom: var(--s4);
+  }
+  .price-callout strong {
+    font-size: 22px;
+  }
+}

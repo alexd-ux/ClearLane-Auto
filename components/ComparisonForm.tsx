@@ -5,10 +5,9 @@ import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { track } from "@/lib/analytics";
 import { loadAnswers, saveAnswers } from "@/lib/answers";
 import { withAttribution } from "@/lib/attribution";
-import { AGE_RANGES, LOWEST_EXAMPLE_RATE, ROUTES, type AgeRangeId } from "@/lib/content";
+import { AGE_PICK_EVENT, AGE_RANGES, ROUTES, type AgeRangeId } from "@/lib/content";
 import { submitComparison } from "@/lib/mockSubmit";
 import { useAttribution } from "@/lib/useAttribution";
-import { FlowProgress } from "./FlowProgress";
 import { PlaceholderLink } from "./PlaceholderLink";
 import { Icons } from "./Illustrations";
 
@@ -43,6 +42,19 @@ export function ComparisonForm() {
       setZip(saved.zip ?? "");
       setStep("zip");
     }
+  }, []);
+
+  // An age picked in a final call to action further down the page opens the ZIP step here.
+  useEffect(() => {
+    const onPick = (e: Event) => {
+      const id = (e as CustomEvent<AgeRangeId>).detail;
+      setAge(id);
+      setStatus("idle");
+      focusNext.current = "zip";
+      setStep("zip");
+    };
+    window.addEventListener(AGE_PICK_EVENT, onPick);
+    return () => window.removeEventListener(AGE_PICK_EVENT, onPick);
   }, []);
 
   const zipInputRef = useRef<HTMLInputElement>(null);
@@ -126,22 +138,14 @@ export function ComparisonForm() {
 
   return (
     <div className="form-card" id="start">
-      <FlowProgress fills={[step === "age" ? 0 : 0.5, 0, 0, 0, 0]} current={0} />
-
+      {/* The page's main heading: matches the ad, and stays on both steps of the form. */}
+      <h1 className="form-card__title form-card__title--lead" id={ids.age} ref={ageHeadingRef} tabIndex={-1}>
+        Compare auto insurance options for your age.
+      </h1>
       {step === "age" ? (
         <div role="group" aria-labelledby={ids.age}>
-          <p className="form-card__kicker">Compare auto insurance by age</p>
-          <h2 className="form-card__title" id={ids.age} ref={ageHeadingRef} tabIndex={-1}>
-            What’s your age range?
-          </h2>
           <p className="time-chip">
-            <Icons.clock /> Compare options in about 2 minutes
-          </p>
-          <p className="form-card__price">
-            Illustrative example: from <strong>${LOWEST_EXAMPLE_RATE}/mo</strong>
-            <a href="#example-rates" className="form-card__asterisk" aria-label="About these illustrative example rates">
-              *
-            </a>
+            <Icons.clock /> Choose your age range. About 2 minutes in total.
           </p>
           <div className="age-grid">
             {AGE_RANGES.map((range) => (
@@ -153,7 +157,9 @@ export function ComparisonForm() {
                 onClick={() => selectAge(range.id)}
               >
                 <span className="choice__dot" aria-hidden="true" />
-                <span className="age-option__label">{range.label}</span>
+                <span className="age-option__label">
+                  {range.label} <span className="age-option__unit">years</span>
+                </span>
               </button>
             ))}
           </div>
@@ -168,12 +174,11 @@ export function ComparisonForm() {
               Change<span className="visually-hidden"> age range</span>
             </button>
           </div>
-          <p className="form-card__kicker">Your location</p>
-          <h2 className="form-card__title">
-            <label htmlFor={ids.zip}>Where do you keep your car?</label>
+          <h2 className="form-card__title form-card__title--step">
+            <label htmlFor={ids.zip}>Enter your ZIP code</label>
           </h2>
           <p className="form-card__hint" id={ids.zipHint}>
-            Enter your 5-digit ZIP code. Prices and options vary by location.
+            Options may vary by location.
           </p>
           <input
             ref={zipInputRef}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Accordion } from "@/components/Accordion";
 import { ArticleCards } from "@/components/ArticleCards";
 import { CompareLink } from "@/components/CompareLink";
+import { CtaAgePicker } from "@/components/CtaAgePicker";
 import { CoverageExplorer } from "@/components/CoverageExplorer";
 import { Footer } from "@/components/Footer";
 import { Icons } from "@/components/Illustrations";
@@ -140,8 +141,8 @@ export default function HomePage() {
             <div className="cta-band cta-band--photo">
               <Photo name="cta-home" alt="" decorative sizes="(min-width: 1200px) 1150px, 100vw" brief="couple by their car" className="cta-band__photo" />
               <h2 id="final-heading">Could you be paying less?</h2>
-              <p>Comparing is often the quickest way to find out. Two quick details to start, no obligation to switch.</p>
-              <CompareLink className="btn btn--primary btn--lg">Compare my options</CompareLink>
+              <p>Comparing is often the quickest way to find out. Pick your age range to start, with no obligation to switch.</p>
+              <CtaAgePicker />
             </div>
           </div>
         </section>

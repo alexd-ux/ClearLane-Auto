@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import { Accordion } from "@/components/Accordion";
 import { ComparisonChart } from "@/components/ComparisonChart";
 import { ComparisonForm } from "@/components/ComparisonForm";
+import { CtaAgePicker } from "@/components/CtaAgePicker";
 import { DebugPanel } from "@/components/DebugPanel";
 import { Footer } from "@/components/Footer";
 import { Icons } from "@/components/Illustrations";
 import { Photo } from "@/components/Photo";
 import { SiteHeader } from "@/components/SiteHeader";
 import { StickyCta } from "@/components/StickyCta";
-import { AGE_RANGES, LANDING_FAQS, RATE_DISCLAIMER } from "@/lib/content";
+import { AGE_RANGES, LANDING_FAQS, LOWEST_EXAMPLE_RATE, RATE_DISCLAIMER } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Compare auto insurance options for your age",
@@ -41,9 +42,9 @@ export default function CampaignLandingPage() {
           <div className="container lp-hero__grid">
             <div className="lp-hero__copy">
               <p className="eyebrow eyebrow--light">Auto insurance comparison</p>
-              <h1 className="display">Compare auto insurance options for your age.</h1>
+              <p className="display">Insurers price age differently. Comparing shows you how.</p>
               <p className="lead">
-                Insurers weigh age differently, so comparing could help you find a better price. Start with your age range and ZIP code.
+                Comparing could help you find a better price. Start with your age range and ZIP code.
               </p>
               <ul className="checklist">
                 <li>
@@ -57,7 +58,15 @@ export default function CampaignLandingPage() {
                 </li>
               </ul>
             </div>
-            <ComparisonForm />
+            <div className="lp-hero__form">
+              <p className="price-callout">
+                Rates starting at <strong>${LOWEST_EXAMPLE_RATE}/mo</strong>
+                <a href="#example-rates" className="price-callout__note">
+                  *Illustrative example, not a quote
+                </a>
+              </p>
+              <ComparisonForm />
+            </div>
           </div>
         </section>
 
@@ -139,9 +148,7 @@ export default function CampaignLandingPage() {
               <Photo name="cta-landing" alt="" decorative sizes="(min-width: 1200px) 1150px, 100vw" brief="road ahead" className="cta-band__photo" />
               <h2 id="final-heading">Ready when you are.</h2>
               <p>Pick your age range to start. It takes about 2 minutes.</p>
-              <a href="#start" className="btn btn--primary btn--lg">
-                Compare my options
-              </a>
+              <CtaAgePicker onLanding />
             </div>
           </div>
         </section>
