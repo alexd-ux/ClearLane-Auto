@@ -2671,3 +2671,52 @@ ol {
   height: 18px;
   color: var(--teal);
 }
+
+/* Focused form header */
+.form-exit {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 2px solid var(--navy);
+  border-radius: 999px;
+  color: var(--navy);
+  font-weight: 700;
+  text-decoration: none;
+}
+.form-exit:hover {
+  background: var(--navy);
+  color: #fff;
+}
+
+/* Success confirmation shown above the first details question */
+.wizard__started {
+  display: flex;
+  gap: var(--s3);
+  align-items: flex-start;
+  padding: var(--s3) var(--s4);
+  margin-bottom: var(--s5);
+  background: var(--mint);
+  border: 1px solid var(--mint-strong);
+  border-left: 4px solid var(--teal);
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  color: var(--navy-2);
+}
+.wizard__started svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--success);
+}
+.wizard__started strong {
+  color: var(--navy);
+}
+.wizard__ref {
+  font-family: ui-monospace, monospace;
+  font-size: 13px;
+  color: var(--muted);
+}
+.wizard-placeholder {
+  min-height: 560px;
+}

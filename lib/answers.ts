@@ -14,6 +14,8 @@ export interface Answers {
   age?: AgeRangeId;
   zip?: string;
   requestId?: string;
+  /** Set when age + ZIP were just submitted; the details page shows the success message once, then clears it. */
+  justStarted?: boolean;
   vehicles?: Vehicle[];
   /** "yes"/"no" answer to "add another vehicle?" asked after each vehicle. */
   moreVehicles?: string[];

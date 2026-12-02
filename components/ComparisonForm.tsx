@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { track } from "@/lib/analytics";
@@ -99,11 +98,11 @@ export function ComparisonForm() {
       });
       setRequestId(res.request_id);
       track("comparison_started", attribution, { request_id: res.request_id });
-      saveAnswers({ age, zip: zip.trim(), requestId: res.request_id });
-      focusNext.current = "result";
+      // justStarted tells the next page to show the success confirmation above the first question.
+      saveAnswers({ age, zip: zip.trim(), requestId: res.request_id, justStarted: true });
       setStatus("success");
-      // Show the success state briefly, then continue to the rest of the comparison.
-      window.setTimeout(() => router.push(withAttribution(ROUTES.details, attribution)), 1200);
+      // Go straight on: the success state is shown on the next screen, so there's no in-between frame.
+      router.push(withAttribution(ROUTES.details, attribution));
     } catch {
       focusNext.current = "error";
       setStatus("error"); // answers stay in state so "Try again" resubmits them unchanged
@@ -124,35 +123,6 @@ export function ComparisonForm() {
 
   const ageLabel = AGE_RANGES.find((a) => a.id === age)?.label;
   const submitting = status === "submitting";
-
-  if (status === "success") {
-    return (
-      <div className="form-card" id="start">
-        <div className="form-result" ref={resultRef} tabIndex={-1} aria-live="polite">
-          <div className="form-result__icon" aria-hidden="true">
-            <Icons.check />
-          </div>
-          <h2 className="form-card__title">Your comparison has started</h2>
-          <p>
-            Thanks! Next, a few quick questions about your car and driving help narrow down options for drivers aged{" "}
-            <strong>{ageLabel}</strong> near <strong>{zip}</strong>.
-          </p>
-          <dl className="form-result__meta">
-            <div>
-              <dt>Reference</dt>
-              <dd>{requestId}</dd>
-            </div>
-          </dl>
-          <Link href={withAttribution(ROUTES.details, attribution)} className="btn btn--primary btn--block">
-            Continue <Icons.arrow />
-          </Link>
-          <button type="button" className="link-button form-result__restart" onClick={startOver}>
-            Start over
-          </button>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="form-card" id="start">
@@ -240,8 +210,8 @@ export function ComparisonForm() {
             </div>
           )}
 
-          <button type="submit" className="btn btn--primary btn--block btn--lg" disabled={submitting}>
-            {submitting ? (
+          <button type="submit" className="btn btn--primary btn--block btn--lg" disabled={submitting || status === "success"}>
+            {submitting || status === "success" ? (
               <>
                 <span className="spinner" aria-hidden="true" /> Starting your comparison…
               </>

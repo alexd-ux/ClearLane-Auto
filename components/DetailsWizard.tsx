@@ -184,8 +184,15 @@ export function DetailsWizard() {
   const firstRender = useRef(true);
   const uid = useId();
 
+  const [started, setStarted] = useState<string | null>(null);
+
   useEffect(() => {
-    setAnswers(loadAnswers());
+    const saved = loadAnswers();
+    if (saved.justStarted) {
+      setStarted(saved.requestId ?? "");
+      saveAnswers({ justStarted: false });
+    }
+    setAnswers({ ...saved, justStarted: false });
     setReady(true);
   }, []);
 
@@ -308,7 +315,8 @@ export function DetailsWizard() {
     router.push(withAttribution(`${ROUTES.compare}#start`, attribution));
   };
 
-  if (!ready) return <div className="wizard wizard--loading" aria-busy="true" />;
+  // Before session answers load, reserve the space without drawing an empty card (avoids a blank frame flashing).
+  if (!ready) return <div className="wizard-placeholder" aria-busy="true" />;
 
   if (!answers.age || !answers.zip) {
     return (
@@ -483,6 +491,15 @@ export function DetailsWizard() {
       <FlowProgress fills={fills} current={section} />
 
       <form onSubmit={onContinue} noValidate aria-busy={submitting} className="wizard__form">
+        {started !== null && pos.id === "vyear" && (
+          <div className="wizard__started" role="status">
+            <Icons.check />
+            <span>
+              <strong>Your comparison has started.</strong> A few quick questions about your car help narrow your options.
+              {started && <span className="wizard__ref"> Ref {started}</span>}
+            </span>
+          </div>
+        )}
         <h1 className="wizard__title" id={headingId} ref={headingRef} tabIndex={-1}>
           {title}
         </h1>

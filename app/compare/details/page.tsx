@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { DebugPanel } from "@/components/DebugPanel";
 import { DetailsWizard } from "@/components/DetailsWizard";
 import { Footer } from "@/components/Footer";
-import { SiteHeader } from "@/components/SiteHeader";
+import { FormHeader } from "@/components/FormHeader";
 
 export const metadata: Metadata = {
   title: "Your comparison: a few quick questions",
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function DetailsPage() {
   return (
     <>
-      <SiteHeader />
+      <FormHeader />
       <main id="main" className="wizard-page">
         <div className="container">
           <DetailsWizard />

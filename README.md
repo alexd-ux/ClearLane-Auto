@@ -94,8 +94,10 @@ lib/
   `aria-invalid` and `aria-describedby`. Enter submits.
 
 ### The rest of the comparison (`/compare/details/`)
-After a successful age + ZIP submission (which fires `comparison_started`), the success state shows for about a second
-and then continues to a one-question-per-screen flow, trimmed to the questions that qualify a lead: vehicle year, make,
+After a successful age + ZIP submission (which fires `comparison_started`), the page goes straight to the next
+screen, where the **success state** is a "Your comparison has started" confirmation (with the reference) above the
+first question. There's no in-between screen. The details page uses a focused header: the logo (links home) and a
+clear "Exit" button, with no site navigation. The flow is one question per screen, trimmed to the questions that qualify a lead: vehicle year, make,
 model (picked from a list of popular models per make, or typed after choosing Other), whether they're insured now,
 at-fault accidents or tickets in the last 3 years, own or rent, and contact details (name, email, optional phone,
 consent). It ends with a summary and illustrative coverage ranges, clearly labelled as not quotes.
@@ -178,8 +180,8 @@ from Corgi, is proposed as a test only (see the note below and the Task 1 sectio
 
 **What we avoided from Lemonade's questionnaire.** Going back is hard, there's no clear way out, the menu icon is
 small and easy to miss, and it asks personal questions such as height and weight. ClearLane's flow keeps Back
-visible beside Continue on every screen, shows a labelled progress bar, keeps the full site header (logo links home,
-plus a "Menu" button with a text label on phones) so leaving is always one tap away, keeps answers for the visit so
+visible beside Continue on every screen, shows a labelled progress bar, uses a focused header with the logo (links home)
+and a labelled "Exit" button so leaving is always one tap away, keeps answers for the visit so
 people can leave and come back, and asks nothing more personal than an age range.
 
 **A note on the references.** Lemonade and Corgi sell insurance, so most of their persuasion (coverage promises,
