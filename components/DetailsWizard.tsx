@@ -10,6 +10,7 @@ import { AGE_RANGES, ROUTES } from "@/lib/content";
 import { submitDetails } from "@/lib/mockSubmit";
 import { useAttribution } from "@/lib/useAttribution";
 import { FlowProgress, FLOW_SECTIONS } from "./FlowProgress";
+import { PlaceholderLink } from "./PlaceholderLink";
 import { Icons } from "./Illustrations";
 
 /**
@@ -462,7 +463,8 @@ export function DetailsWizard() {
               <input type="checkbox" checked={!!answers.consent} onChange={(e) => update({ consent: e.target.checked })} aria-invalid={!!error.consent} aria-describedby={error.consent ? `${uid}-consent-error` : undefined} disabled={submitting} />
               <span>
                 I agree that ClearLane may share my answers with insurers or licensed agents so they can contact me about
-                coverage. ClearLane is a comparison and referral service, not an insurer. I’m not required to buy anything.
+                coverage. ClearLane is a comparison and referral service, not an insurer. I’m not required to buy anything. See our{" "}
+                <PlaceholderLink>Privacy policy</PlaceholderLink> and <PlaceholderLink>Terms of use</PlaceholderLink>.
               </span>
             </label>
             {error.consent && (

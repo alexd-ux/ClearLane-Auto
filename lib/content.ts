@@ -71,13 +71,19 @@ export interface CoverageExample {
   id: string;
   name: string;
   tagline: string;
+  /** What this coverage usually helps pay for. */
   covers: string[];
-  doesntCover: string[];
-  oftenConsideredBy: string;
-  tradeOff: string;
+  /** Gaps the visitor should know about if this is what they have now. */
+  gaps: string;
+  /** Signs it may be worth comparing (hedged, no promises). */
+  compareIf: string[];
+  /** What to keep the same across quotes so the comparison is fair. */
+  likeForLike: string;
   protection: 1 | 2 | 3;
 }
 
+// Educational examples framed around "what you have now" and "is it worth comparing?".
+// ClearLane doesn't sell these; they help visitors read their own policy and compare fairly.
 export const COVERAGE_EXAMPLES: CoverageExample[] = [
   {
     id: "liability",
@@ -87,9 +93,13 @@ export const COVERAGE_EXAMPLES: CoverageExample[] = [
       "Injuries to other people when you’re at fault",
       "Damage you cause to someone else’s car or property",
     ],
-    doesntCover: ["Repairs to your own car", "Theft, weather or animal damage to your car"],
-    oftenConsideredBy: "Drivers with an older, paid-off car they could afford to replace.",
-    tradeOff: "Typically the lowest premium, but you pay for your own repairs out of pocket.",
+    gaps: "Repairs to your own car aren’t covered, after a crash or otherwise. If your car were totaled tomorrow, you’d likely pay to replace it yourself.",
+    compareIf: [
+      "You’ve added a newer or financed car (lenders often require more coverage)",
+      "Your renewal price went up without a change you know of",
+      "You haven’t compared in over a year",
+    ],
+    likeForLike: "Ask for the same liability limits on every quote, for example the same per-person and per-accident amounts, so you’re comparing prices for equal protection.",
     protection: 1,
   },
   {
@@ -98,11 +108,15 @@ export const COVERAGE_EXAMPLES: CoverageExample[] = [
     tagline: "Adds repairs to your own car after a crash",
     covers: [
       "Everything in a liability-focused example",
-      "Repairs to your car after a collision, minus your deductible",
+      "Repairs to your own car after a collision, minus your deductible",
     ],
-    doesntCover: ["Theft, hail, flooding or fire", "Hitting an animal (usually)"],
-    oftenConsideredBy: "Drivers whose car would be costly to repair after an accident.",
-    tradeOff: "More protection than liability alone. You choose a deductible, which affects your premium.",
+    gaps: "Theft, hail, flooding, fire and animal strikes usually aren’t covered. If your car were stolen tomorrow, you’d likely pay for it yourself.",
+    compareIf: [
+      "Your renewal price went up",
+      "Your car is now worth less than a few years of collision premiums",
+      "You haven’t compared in over a year",
+    ],
+    likeForLike: "Ask for the same liability limits and the same collision deductible on every quote, so you’re comparing prices, not different levels of protection.",
     protection: 2,
   },
   {
@@ -113,9 +127,13 @@ export const COVERAGE_EXAMPLES: CoverageExample[] = [
       "Everything in the collision example",
       "Theft, vandalism, weather, falling objects and animal strikes",
     ],
-    doesntCover: ["Normal wear and tear", "Mechanical breakdowns"],
-    oftenConsideredBy: "Drivers with a newer or financed car. Lenders often require it.",
-    tradeOff: "The broadest protection of the three, usually with the highest premium.",
+    gaps: "Normal wear and tear, mechanical breakdowns and personal items inside the car usually aren’t covered.",
+    compareIf: [
+      "Your car is older and paid off, so you may be paying for protection you’d rarely use",
+      "You’ve moved, or someone in your household started or stopped driving",
+      "You haven’t compared in over a year",
+    ],
+    likeForLike: "Match liability limits and both deductibles (collision and comprehensive) across quotes, and note any extras such as rental car or roadside help.",
     protection: 3,
   },
 ];

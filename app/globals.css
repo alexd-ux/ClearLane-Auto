@@ -2590,3 +2590,68 @@ ol {
   stroke: var(--teal);
   stroke-width: 1.5;
 }
+
+/* Coverage explorer: "what you have now" panel */
+.explorer__gap {
+  display: flex;
+  gap: var(--s2);
+  align-items: flex-start;
+  margin: 0;
+}
+.explorer__gap svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--error);
+}
+.explorer__facts h4 {
+  margin-bottom: 6px;
+}
+.explorer__facts p {
+  margin: 0;
+  color: var(--navy-2);
+}
+.explorer__signs {
+  padding-left: 1.2em;
+  display: grid;
+  gap: 4px;
+  color: var(--navy-2);
+}
+.explorer__signs li::marker {
+  color: var(--teal-bright);
+}
+.explorer__facts {
+  display: grid;
+  gap: var(--s4);
+}
+.explorer__cta {
+  margin: var(--s4) 0 var(--s3);
+}
+@media (max-width: 599px) {
+  .explorer__cta .btn {
+    width: 100%;
+    white-space: normal;
+  }
+}
+.footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s5);
+}
+.footer__legal a {
+  color: #c9d3e6;
+}
+.footer__legal a:hover {
+  color: #fff;
+}
+.check a,
+.form-card__privacy a {
+  color: var(--teal);
+  font-weight: 600;
+}
+.form-card__privacy {
+  display: block;
+}
+.form-card__privacy svg {
+  vertical-align: -3px;
+  margin-right: 4px;
+}

@@ -182,6 +182,11 @@ shares the site header for consistency; a header with no navigation is a good A/
 - **Buttons:** the primary gradient is painted from the border edge and never repeats, so no hard seam shows on the
   left, and labels never wrap.
 - **Final CTAs:** photo backgrounds under a navy scrim, with the text centred over the darkest part.
+- **Coverage explorer angle:** ClearLane doesn't sell coverage, so the explorer is framed as "Know what you have before
+  you compare". Each of the three examples shows what it usually covers, gaps to watch, signs it may be worth
+  comparing, and what to keep the same across quotes (compare like for like), with a pie icon for how much it covers.
+- **Legal links:** "Privacy policy" and "Terms of use" are placeholder links (footer, ZIP step, consent line) that go
+  nowhere until real pages exist (`components/PlaceholderLink.tsx`).
 - **Reused components:** `CompareLink`, `Accordion`, `ArticleCards`, `Footer`, `Wordmark`, the step cards, buttons, callouts.
 
 ## Photography

@@ -10,6 +10,7 @@ import { AGE_RANGES, LOWEST_EXAMPLE_RATE, ROUTES, type AgeRangeId } from "@/lib/
 import { submitComparison } from "@/lib/mockSubmit";
 import { useAttribution } from "@/lib/useAttribution";
 import { FlowProgress } from "./FlowProgress";
+import { PlaceholderLink } from "./PlaceholderLink";
 import { Icons } from "./Illustrations";
 
 type Step = "age" | "zip";
@@ -251,7 +252,8 @@ export function ComparisonForm() {
             {submitting ? "Submitting, please wait." : ""}
           </p>
           <p className="fine-print form-card__privacy">
-            <Icons.lock /> Free to compare. No phone or email needed to start. ClearLane is a comparison service, not an insurer.
+            <Icons.lock /> Free to compare. No phone or email needed to start. ClearLane is a comparison service, not an insurer.{" "}
+            <PlaceholderLink>Privacy policy</PlaceholderLink>
           </p>
         </form>
       )}

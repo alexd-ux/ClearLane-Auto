@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ROUTES } from "@/lib/content";
 import { CompareLink } from "./CompareLink";
+import { PlaceholderLink } from "./PlaceholderLink";
 import { Wordmark } from "./Wordmark";
 
 export function Footer({ minimal = false }: { minimal?: boolean }) {
@@ -23,7 +24,11 @@ export function Footer({ minimal = false }: { minimal?: boolean }) {
           don’t issue policies, set rates or handle claims. Coverage, pricing and eligibility are determined by the
           insurer you choose.
         </p>
-        <p className="footer__legal">© {new Date().getFullYear()} ClearLane Auto</p>
+        <div className="footer__legal">
+          <span>© {new Date().getFullYear()} ClearLane Auto</span>
+          <PlaceholderLink>Privacy policy</PlaceholderLink>
+          <PlaceholderLink>Terms of use</PlaceholderLink>
+        </div>
       </div>
     </footer>
   );

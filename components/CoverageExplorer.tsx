@@ -2,6 +2,7 @@
 
 import { useRef, useState, type KeyboardEvent } from "react";
 import { COVERAGE_EXAMPLES } from "@/lib/content";
+import { CompareLink } from "./CompareLink";
 import { Icons } from "./Illustrations";
 
 /**
@@ -81,11 +82,11 @@ export function CoverageExplorer() {
       </div>
 
       <div className="explorer__panel" id="cov-panel" role="tabpanel" aria-labelledby={`cov-tab-${current.id}`} tabIndex={0}>
-        <p className="explorer__badge">Educational example, not a policy</p>
+        <p className="explorer__badge">If this is what you have now</p>
         <h3>{current.name}</h3>
         <div className="explorer__cols">
           <div>
-            <h4>Typically helps pay for</h4>
+            <h4>Usually covers</h4>
             <ul className="icon-list icon-list--yes">
               {current.covers.map((t) => (
                 <li key={t}>
@@ -95,29 +96,34 @@ export function CoverageExplorer() {
             </ul>
           </div>
           <div>
-            <h4>Usually doesn’t cover</h4>
-            <ul className="icon-list icon-list--no">
-              {current.doesntCover.map((t) => (
-                <li key={t}>
-                  <Icons.cross /> {t}
-                </li>
+            <h4>Gaps to watch</h4>
+            <p className="explorer__gap">
+              <Icons.cross /> <span>{current.gaps}</span>
+            </p>
+          </div>
+        </div>
+        <div className="explorer__facts">
+          <div>
+            <h4>It may be worth comparing if…</h4>
+            <ul className="explorer__signs">
+              {current.compareIf.map((t) => (
+                <li key={t}>{t}</li>
               ))}
             </ul>
           </div>
+          <div>
+            <h4>Compare like for like</h4>
+            <p>{current.likeForLike}</p>
+          </div>
         </div>
-        <dl className="explorer__facts">
-          <div>
-            <dt>Often considered by</dt>
-            <dd>{current.oftenConsideredBy}</dd>
-          </div>
-          <div>
-            <dt>The trade-off</dt>
-            <dd>{current.tradeOff}</dd>
-          </div>
-        </dl>
+        <div className="explorer__cta">
+          <CompareLink className="btn btn--primary">
+            Compare options for this coverage <Icons.arrow />
+          </CompareLink>
+        </div>
         <p className="fine-print">
-          Coverage names, limits and requirements vary by insurer and state. Most states require a minimum amount of
-          liability coverage.
+          General information, not advice. Coverage names, limits and requirements vary by insurer and state, and most
+          states require a minimum amount of liability coverage.
         </p>
       </div>
     </div>

@@ -84,11 +84,14 @@ export default function HomePage() {
 
         <section className="section section--tint" id="coverage" aria-labelledby="coverage-heading">
           <div className="container">
-            <p className="eyebrow">Coverage explorer</p>
+            <p className="eyebrow">Before you compare</p>
             <h2 className="section-title" id="coverage-heading">
-              What does each kind of coverage actually do?
+              Know what you have before you compare
             </h2>
-            <p className="section-intro">Pick an example to see what it typically includes and what it leaves out.</p>
+            <p className="section-intro">
+              Find your coverage on your policy’s declarations page, usually the first page of your policy documents. Then
+              pick the closest match to see its gaps, signs it may be worth comparing, and how to compare like for like.
+            </p>
             <CoverageExplorer />
           </div>
         </section>
