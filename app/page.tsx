@@ -1,0 +1,144 @@
+import type { Metadata } from "next";
+import { Accordion } from "@/components/Accordion";
+import { ArticleCards } from "@/components/ArticleCards";
+import { CompareLink } from "@/components/CompareLink";
+import { CoverageExplorer } from "@/components/CoverageExplorer";
+import { Footer } from "@/components/Footer";
+import { Icons, RoadIllustration } from "@/components/Illustrations";
+import { SiteHeader } from "@/components/SiteHeader";
+import { ARTICLES, HOME_FAQS } from "@/lib/content";
+
+export const metadata: Metadata = {
+  title: { absolute: "ClearLane Auto: a clearer road to your next policy" },
+  description:
+    "Explore auto insurance options in plain language. Learn how coverage works, then compare options for your situation. ClearLane is a comparison and referral service, not an insurer.",
+};
+
+const STEPS = [
+  { icon: Icons.details, title: "Share a few details", body: "Start with your age range and ZIP code. No phone number or email needed to begin." },
+  { icon: Icons.explore, title: "Explore your options", body: "See options that apply where you live, with coverage explained in everyday words." },
+  { icon: Icons.choose, title: "Choose what fits", body: "Take your time. If something fits, you buy directly from the insurer. If not, nothing changes." },
+];
+
+const REASONS = [
+  { icon: Icons.scale, title: "Insurers price differently", body: "Each insurer weighs factors like age, vehicle and location in its own way, so the same driver can see different prices." },
+  { icon: Icons.refresh, title: "Your life changes", body: "A move, a new car, or a change in who drives can all affect which options make sense for you." },
+  { icon: Icons.shield, title: "Coverage isn’t one-size-fits-all", body: "Comparing helps you check you’re not paying for protection you don’t need, or missing protection you do." },
+  { icon: Icons.clock, title: "Renewal is a natural checkpoint", body: "Your renewal notice is a good moment to look around before your policy rolls over automatically." },
+];
+
+export default function HomePage() {
+  return (
+    <>
+      <SiteHeader />
+      <main id="main">
+        <section className="hero">
+          <div className="container hero__grid">
+            <div className="hero__copy">
+              <p className="eyebrow">Auto insurance, explained</p>
+              <h1 className="display">A clearer road to your next policy.</h1>
+              <p className="lead">
+                Car insurance shopping can feel like a maze. ClearLane lays your options out in plain language, so you can
+                compare with confidence and choose what fits.
+              </p>
+              <div className="hero__actions">
+                <CompareLink className="btn btn--primary btn--lg">Compare my options</CompareLink>
+                <a href="#how-it-works" className="btn btn--ghost btn--lg">
+                  See how it works
+                </a>
+              </div>
+              <p className="fine-print">Free to use. We’re a comparison service, not an insurer.</p>
+            </div>
+            <div className="hero__art">
+              <RoadIllustration className="illustration" />
+            </div>
+          </div>
+        </section>
+
+        <section className="section" id="how-it-works" aria-labelledby="how-heading">
+          <div className="container">
+            <p className="eyebrow">How it works</p>
+            <h2 className="section-title" id="how-heading">
+              Three steps, at your pace
+            </h2>
+            <ol className="steps">
+              {STEPS.map((s, i) => (
+                <li className="step" key={s.title}>
+                  <span className="step__num" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  <span className="step__icon">
+                    <s.icon />
+                  </span>
+                  <h3>{s.title}</h3>
+                  <p>{s.body}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section className="section section--tint" id="coverage" aria-labelledby="coverage-heading">
+          <div className="container">
+            <p className="eyebrow">Coverage explorer</p>
+            <h2 className="section-title" id="coverage-heading">
+              What does each kind of coverage actually do?
+            </h2>
+            <p className="section-intro">Pick an example to see what it typically includes and what it leaves out.</p>
+            <CoverageExplorer />
+          </div>
+        </section>
+
+        <section className="section" aria-labelledby="why-heading">
+          <div className="container">
+            <p className="eyebrow">Why compare?</p>
+            <h2 className="section-title" id="why-heading">
+              Good reasons to look around
+            </h2>
+            <ul className="reasons">
+              {REASONS.map((r) => (
+                <li key={r.title} className="reason">
+                  <span className="reason__icon">
+                    <r.icon />
+                  </span>
+                  <h3>{r.title}</h3>
+                  <p>{r.body}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="section section--tint" aria-labelledby="resources-heading">
+          <div className="container">
+            <p className="eyebrow">Resources</p>
+            <h2 className="section-title" id="resources-heading">
+              Learn before you compare
+            </h2>
+            <ArticleCards items={ARTICLES} />
+          </div>
+        </section>
+
+        <section className="section" aria-labelledby="faq-heading">
+          <div className="container narrow">
+            <h2 className="section-title" id="faq-heading">
+              Frequently asked questions
+            </h2>
+            <Accordion items={HOME_FAQS} />
+          </div>
+        </section>
+
+        <section className="section" aria-labelledby="final-heading">
+          <div className="container">
+            <div className="cta-band">
+              <h2 id="final-heading">See what’s out there for you.</h2>
+              <p>Two quick details to start. No obligation to switch.</p>
+              <CompareLink className="btn btn--light btn--lg">Compare my options</CompareLink>
+            </div>
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </>
+  );
+}
