@@ -87,7 +87,8 @@ lib/
 ## How the key behaviours work
 
 ### Age → ZIP flow
-- Six non-overlapping ranges: 18–24, 25–34, 35–44, 45–54, 55–64, 65+.
+- Six non-overlapping ranges: 18–24, 25–34, 35–44, 45–54, 55–64, 65+ (shown as "18–24 years" and so on).
+- The same age tiles appear in the final call to action on the landing page and homepage.
 - Choosing a range moves to the ZIP step, moves focus to the ZIP field, and shows the chosen range in a chip with a
   **Change** button. Going back keeps the choice highlighted (`aria-pressed`) and the ZIP value is kept too.
 - ZIP is a text input with `inputMode="numeric"` so leading zeros (e.g. `02134`) are preserved. Validation runs on
@@ -250,7 +251,7 @@ downloads one size of one format per photo, typically 30–300 KB each. Every no
 
 Checked with a headless Chrome script (Playwright) against the static build, plus visual review of screenshots:
 
-- 375 px and 1440 px: no horizontal overflow on any page; illustrations scale to their containers.
+- 375 px and 1440 px: no horizontal overflow on any page; photos scale to their containers; one `<h1>` per page.
 - Landing flow: age choice moves focus to ZIP; "12a" and "0213" show the correct errors and do not submit;
   `02134` keeps its leading zero; button is disabled while pending and a second Enter is ignored;
   `?mock_error=1` shows the error, answers are kept, **Try again** succeeds.
@@ -265,6 +266,9 @@ Checked with a headless Chrome script (Playwright) against the static build, plu
 - Navigation: moving between pages lands at the top of the new page, and header jump links (How it works, Coverage)
   land on their sections from any page.
 - Visible focus rings on all interactive elements; skip link on every page; all inputs have labels.
+- Final calls to action: picking an age on the landing page opens the form's ZIP step with that age set; on the
+  homepage it continues to the landing form at the ZIP step.
+- Last full re-check against the brief: Dec 2, 2026, 30 automated checks, all passing.
 
 ## AI usage
 
