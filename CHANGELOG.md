@@ -4,6 +4,12 @@ Every change to the ClearLane Auto build, newest first. Each entry says what cha
 
 Live site: https://alexd-ux.github.io/ClearLane-Auto/
 
+## Revision 23 — Final time spent (Dec 3, 2026)
+
+- **What changed:** README "Time spent" updated to the final total: about 6 hours (3 on Dec 1, 3 on Dec 2).
+- **Optimizes:** Submission accuracy.
+- **Why:** The earlier figure (about 3 of 6 hours) was a mid-project count.
+
 ## Revision 22 — README refresh (Dec 3, 2026)
 
 - **What changed:** Screenshots now show inline in the README; the live link and changelog sit as a list at the top;

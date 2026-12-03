@@ -305,8 +305,9 @@ scope on purpose, and each addition is logged with its reasoning in [CHANGELOG.m
 
 ## Time spent
 
-About 3 hours so far, of the 6-hour budget, covering all three pages, the extended comparison flow, verification and
-this README. AI assistance (see above) is what made the extra scope fit in that time.
+About 6 hours in total, the full budget: 3 hours on Dec 1 and 3 hours on Dec 2. That covers all three pages, the
+extended comparison flow, verification and this README. AI assistance (see above) is what made the extra scope fit
+in that time.
 
 ## Known limitations and next steps
 
