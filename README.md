@@ -301,5 +301,5 @@ this README. AI assistance (see above) is what made the extra scope fit in that 
   `withAttribution` and ZIP validation.
 - No analytics provider. `track()` is the single place to connect one.
 - The "Event log" panel is for review and should be removed or gated before real traffic.
-- Article related cards are previews without pages, as the brief allows. Their "Read more" links stay on the page.
+- Two article cards are labelled "Coming soon" and have no pages, as the brief allows. Their "Read more" links stay on the page.
 - Stock photos are licensed for this project only; originals are git-ignored.
