@@ -4,6 +4,14 @@ Every change to the ClearLane Auto build, newest first. Each entry says what cha
 
 Live site: https://alexd-ux.github.io/ClearLane-Auto/
 
+## Revision 22 — README refresh (Dec 3, 2026)
+
+- **What changed:** Screenshots now show inline in the README; the live link and changelog sit as a list at the top;
+  the project structure lists every current file; the time-callout wording and verification notes match the site;
+  Node requirement set to 20.9+ (Next.js 16's minimum).
+- **Optimizes:** Reviewer experience.
+- **Why:** A fresh-clone check found the README accurate to run but partly behind the latest revisions.
+
 ## Revision 21 — Mobile results and phone formatting (Dec 3, 2026)
 
 - **What changed:** The results screen shows "Completed" in green beside the checkmark. The results buttons stack on

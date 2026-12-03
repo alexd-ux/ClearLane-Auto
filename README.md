@@ -6,12 +6,12 @@ exported as a fully static site.
 
 > ClearLane Auto is a fictional brand created for this exercise. No real data is sent anywhere.
 
-**Live preview:** https://alexd-ux.github.io/ClearLane-Auto/
-**Changelog:** every revision, with what it optimizes and why, is in [CHANGELOG.md](CHANGELOG.md).
+- **Live preview:** https://alexd-ux.github.io/ClearLane-Auto/
+- **Changelog:** every revision, with what it optimizes and why, is in [CHANGELOG.md](CHANGELOG.md).
 
 ## Setup and run
 
-Requires Node 20+.
+Requires Node 20.9 or newer.
 
 ```bash
 npm install
@@ -47,17 +47,19 @@ Try the landing page with campaign parameters and the event log panel:
 
 | | Mobile (375 px) | Desktop (1440 px) |
 | --- | --- | --- |
-| Homepage | [home-mobile.png](docs/screenshots/home-mobile.png) | [home-desktop.png](docs/screenshots/home-desktop.png) |
-| Campaign landing | [landing-mobile.png](docs/screenshots/landing-mobile.png) | [landing-desktop.png](docs/screenshots/landing-desktop.png) |
-| Article | [article-mobile.png](docs/screenshots/article-mobile.png) | [article-desktop.png](docs/screenshots/article-desktop.png) |
+| Homepage | <img src="docs/screenshots/home-mobile.png" width="180" alt="Homepage on mobile"> | <img src="docs/screenshots/home-desktop.png" width="360" alt="Homepage on desktop"> |
+| Campaign landing | <img src="docs/screenshots/landing-mobile.png" width="180" alt="Landing page on mobile"> | <img src="docs/screenshots/landing-desktop.png" width="360" alt="Landing page on desktop"> |
+| Article | <img src="docs/screenshots/article-mobile.png" width="180" alt="Article on mobile"> | <img src="docs/screenshots/article-desktop.png" width="360" alt="Article on desktop"> |
+
+Form states (mobile): [ZIP validation](docs/screenshots/landing-mobile-zip-error.png) ·
+[request error](docs/screenshots/landing-mobile-request-error.png) ·
+[success ("Your comparison has started")](docs/screenshots/landing-mobile-success.png)
 
 Details flow: [make step (mobile)](docs/screenshots/details-mobile-make.png) ·
 [contact step (mobile)](docs/screenshots/details-mobile-contact.png) ·
 [results (desktop)](docs/screenshots/details-desktop-results.png)
 
-Form states (mobile): [ZIP validation](docs/screenshots/landing-mobile-zip-error.png) ·
-[request error](docs/screenshots/landing-mobile-request-error.png) ·
-[success + event log](docs/screenshots/landing-mobile-success.png)
+Full-page screenshots; click any image to open it at full size.
 
 ## Project structure
 
@@ -65,23 +67,32 @@ Form states (mobile): [ZIP validation](docs/screenshots/landing-mobile-zip-error
 app/
   page.tsx                                   Homepage
   compare/age/page.tsx                       Campaign landing page
+  compare/details/page.tsx                   Rest of the comparison (after age + ZIP)
   blog/what-affects-your-car-insurance-rate/ Article
   globals.css                                Design tokens + component styles
 components/
-  ComparisonForm.tsx   Age → ZIP → mock submit (loading / success / error)
+  ComparisonForm.tsx   Age → ZIP → mock submit (loading / error; success shows on the next screen)
+  DetailsWizard.tsx    One-question-per-screen details flow, contact step and results
+  CtaAgePicker.tsx     Age tiles inside the final calls to action
+  FlowProgress.tsx     Labelled progress bar shared by the flow
+  FormHeader.tsx       Focused header on the form page (logo + Exit)
+  ComparisonChart.tsx  "A simpler way to compare" table
   CompareLink.tsx      Link into the flow that carries utm_source, utm_campaign, click_id
   SiteHeader.tsx       Desktop nav + keyboard-accessible mobile menu
   CoverageExplorer.tsx Tabs pattern with arrow-key support
   Accordion.tsx        FAQ accordion (shared by homepage and landing page)
-  ArticleCards.tsx     Editorial cards (links or labelled previews)
+  ArticleCards.tsx     Editorial cards (linked, or labelled "Coming soon")
+  Photo.tsx            Responsive <picture> from public/images/manifest.json, or a placeholder
   DebugPanel.tsx       On-page event log + "make next submission fail" toggle (shown with ?debug=1)
-  Photo.tsx            Photo slot: uses /public/images/<name>.jpg if present, else a branded placeholder
-  StickyCta.tsx, Footer.tsx, Wordmark.tsx, Illustrations.tsx (icon set)
+  StickyCta.tsx, Footer.tsx, Wordmark.tsx, PlaceholderLink.tsx, Illustrations.tsx (icon set)
 lib/
   attribution.ts       Capture / persist / append campaign params
+  answers.ts           The visitor's answers, kept in sessionStorage for the visit
   analytics.ts         Mock event tracking (console + in-memory)
-  mockSubmit.ts        Simulated async request with error triggers
-  content.ts           Routes, age ranges, FAQs, coverage examples, articles
+  mockSubmit.ts        Simulated async requests with error triggers
+  content.ts           Routes, age ranges, example rates, FAQs, coverage examples, articles
+scripts/
+  optimize-images.mjs  npm run images: crops and resizes photos into public/images/
 ```
 
 ## How the key behaviours work
@@ -176,8 +187,8 @@ from Corgi, is proposed as a test only (see the note below and the Task 1 sectio
    audience is 35–65 and may find insurance confusing. One question per screen with large tap targets lowers the
    reading and dexterity load and makes progress feel quick.
 2. **A concrete time-to-value promise** (Lemonade leads with how fast you can be covered). ClearLane doesn't sell
-   coverage, so the promise is about the comparison instead: "Compare options in about 2 minutes", shown on the first
-   form step, in the landing hero and the final call to action, and under the homepage hero buttons. The number comes
+   coverage, so the promise is about the comparison instead: "About 2 mins to complete" on the form, "About 2 minutes, start to
+   finish" in the landing hero, and "Compare options in about 2 minutes" under the homepage hero buttons. The number comes
    from the actual flow: 9 short screens (age, ZIP, year, make, model, insured now, record, home, contact).
 
 **What we avoided from Lemonade's questionnaire.** Going back is hard, there's no clear way out, the menu icon is
@@ -268,7 +279,8 @@ Checked with a headless Chrome script (Playwright) against the static build, plu
 - Visible focus rings on all interactive elements; skip link on every page; all inputs have labels.
 - Final calls to action: picking an age on the landing page opens the form's ZIP step with that age set; on the
   homepage it continues to the landing form at the ZIP step.
-- Last full re-check against the brief: Dec 2, 2026, 30 automated checks, all passing.
+- Phone field: formats to (555) 555-0123 as you type, digits only, and explains partial numbers.
+- Last full re-check against the brief: Dec 3, 2026, 30 automated checks on the live site, all passing.
 
 ## AI usage
 
@@ -285,7 +297,7 @@ scope on purpose, and each addition is logged with its reasoning in [CHANGELOG.m
 
 - A full multi-step comparison flow after age and ZIP (`/compare/details/`). The brief's metric and events are unchanged.
 - A "simpler way to compare" chart, illustrative example rates, and a hedged-messaging pass.
-- An audience persona, a photography pipeline with art-directed crops, and a negative-space logo.
+- A photography pipeline with art-directed crops, and a negative-space logo.
 
 ## Time spent
 
