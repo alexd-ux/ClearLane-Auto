@@ -160,10 +160,13 @@ the mock submission payload (`attribution` field) and in every analytics event. 
 | 2 | **One question at a time.** Age, then ZIP, each on its own screen with the chosen age kept in an editable chip. After ZIP, a labelled progress bar (About you, Vehicle, Coverage, Driver, Contact) shows how much is left; the first phase has none, to keep it as light as possible. | An unknown-length form feels like effort. Fear of making a mistake causes hesitation. | Higher completion from age selection to ZIP submit, because each step is small and easy to undo, and steadier completion afterwards because the remaining length is visible. |
 | 3 | **Reassurance, a side-by-side comparison chart, and honest recovery.** A "simpler way to compare" table sets ClearLane against going to one insurer's site and typical quote sites (generic categories, no named companies), on points ClearLane's flow actually delivers. "Free, no phone number or email needed to start," clear ZIP error messages, and a retry that keeps answers. | Worry about spam calls and cost, doubt about why to use a comparison service at all, and losing input on an error. | Fewer abandons at the ZIP step and after errors. |
 
-**How I would test it:** a 50/50 A/B split of paid traffic from the same ad set between the current page and this
-variation, randomised per visitor and held for a pre-set sample size (calculated from the baseline rate and a minimum
-detectable effect) instead of stopping when results look good. Segment by device, since most of the effect is expected on mobile.
-Watch the funnel steps (visit → age_selected → comparison_started) to see where the lift comes from.
+**How I would test it (an A/B test):**
+- Send half of the people who click the ad to the current page and half to this new one, chosen at random.
+- Count which page gets more comparison starts per visit.
+- Decide in advance how many visitors each page needs (the *sample size*) and don't stop the test early just because
+  one page looks ahead.
+- Look at phones and desktops separately, since most of the improvement is expected on phones.
+- Check each step of the funnel (visit → age chosen → comparison started) to see where any lift comes from.
 
 **Next test idea (not built): email verification before results.** Borrowed from Corgi's sign-in step: after the
 contact step, send a 6-digit code to the email address and ask for it before showing the comparison.
@@ -174,9 +177,10 @@ contact step, send a 6-digit code to the email address and ask for it before sho
   comparison started, with completion rate as the guardrail. It needs a real email service, so it can't run in this
   mock build.
 
-**Downstream quality metric:** the share of started comparisons that go on to a **completed quote request with an
-insurer** (or a referral accepted). This guards against a variation that only produces more low-intent starts. In
-this build, the closest measurable proxy is `details_completed ÷ comparison_started`.
+**Downstream quality metric:** of the people who start a comparison, how many go on to a **completed quote request
+with an insurer** (or a referral that's accepted). This makes sure the new page doesn't just produce more starts from
+people who were never going to finish. In this build, the closest thing we can measure is
+`details_completed ÷ comparison_started`.
 
 ## Task 2: Reference choices
 
