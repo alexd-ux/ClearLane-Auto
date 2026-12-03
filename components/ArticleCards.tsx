@@ -6,7 +6,7 @@ import { Photo } from "./Photo";
 /**
  * Editorial cards. Cards with an href link to a real article. Preview cards (no page yet)
  * still show a "Read more" link, which points at the card itself so it goes nowhere and
- * never jumps the page; they carry a small "Preview" tag as the brief asks.
+ * never jumps the page; they carry a small "Coming soon" tag (the brief allows labelled previews).
  */
 export function ArticleCards({ items, headingLevel = 3 }: { items: ArticleCard[]; headingLevel?: 2 | 3 }) {
   const H = `h${headingLevel}` as "h2" | "h3";
@@ -21,7 +21,7 @@ export function ArticleCards({ items, headingLevel = 3 }: { items: ArticleCard[]
               <p className="card__meta">
                 <span className="tag">{a.tag}</span>
                 <span>{a.readTime}</span>
-                {isPreview && <span className="tag tag--muted">Preview</span>}
+                {isPreview && <span className="tag tag--muted">Coming soon</span>}
               </p>
               <H className="card__title">
                 {isPreview ? (

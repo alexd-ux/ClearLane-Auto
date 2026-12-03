@@ -5,6 +5,12 @@ Detailed write-ups for each revision live in the process document ("ClearLane Au
 
 Live site: https://alexd-ux.github.io/ClearLane-Auto/
 
+## Revision 19 — "Coming soon" on unbuilt articles (Dec 2, 2026)
+
+- **What changed:** The two resource cards without an article page are tagged "Coming soon" instead of "Preview".
+- **Optimizes:** Reads naturally to visitors while still telling reviewers the article isn't built.
+- **Why:** "Preview" looked odd; the brief allows extra articles as labelled previews, and "Coming soon" is that label.
+
 ## Revision 18 — Full brief re-check (Dec 2, 2026)
 
 - **What changed:** Re-ran every brief requirement as 30 automated checks against the current build; all pass. README
