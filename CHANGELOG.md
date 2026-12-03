@@ -1,7 +1,6 @@
 # Changelog
 
 Every change to the ClearLane Auto build, newest first. Each entry says what changed, what it optimizes, and why.
-Detailed write-ups for each revision live in the process document ("ClearLane Auto: how it was built").
 
 Live site: https://alexd-ux.github.io/ClearLane-Auto/
 
@@ -40,7 +39,7 @@ Live site: https://alexd-ux.github.io/ClearLane-Auto/
 - **What changed:** The homepage "Why compare?" section is now headed "Same driver, same car, different prices." with
   four new cards: "Your rate drifts even when you don't", "Life changes move the number", "Discounts aren't automatic"
   and "Answer once, compare more". The landing FAQ is renamed "Straight answers before you start" and adds "How long
-  does it take?" and "What happens to my information?". The change log moved out of the process doc into this file.
+  does it take?" and "What happens to my information?". The change log moved into this file.
 - **Optimizes:** The reason to compare at all; trust right before people start.
 - **Why:** These angles from the reference sites are about the act of comparing, so they fit a comparison service.
   "Many carriers" was rephrased to avoid implying a carrier network we can't claim.

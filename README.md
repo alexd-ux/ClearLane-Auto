@@ -281,7 +281,7 @@ against the brief's rules: no customer counts, partners, testimonials, savings f
 ## Beyond the brief
 
 The brief scopes Task 1 to age → ZIP → mock submission. Within the six-hour budget, this project went further in
-scope on purpose, and each addition is logged with its reasoning in the process document:
+scope on purpose, and each addition is logged with its reasoning in [CHANGELOG.md](CHANGELOG.md):
 
 - A full multi-step comparison flow after age and ZIP (`/compare/details/`). The brief's metric and events are unchanged.
 - A "simpler way to compare" chart, illustrative example rates, and a hedged-messaging pass.
