@@ -5,6 +5,13 @@ Detailed write-ups for each revision live in the process document ("ClearLane Au
 
 Live site: https://alexd-ux.github.io/ClearLane-Auto/
 
+## Revision 20 — Exit goes to the compare page (Dec 2, 2026)
+
+- **What changed:** The form header's "Exit" button returns to the compare landing page (`/compare/age/`), keeping
+  `utm_source`, `utm_campaign` and `click_id`, instead of the homepage. The logo still links home.
+- **Optimizes:** Recovery and attribution.
+- **Why:** People leaving the form are still in the comparison journey; sending them home drops that context.
+
 ## Revision 19 — "Coming soon" on unbuilt articles (Dec 2, 2026)
 
 - **What changed:** The two resource cards without an article page are tagged "Coming soon" instead of "Preview".
