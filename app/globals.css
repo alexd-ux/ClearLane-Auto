@@ -2827,3 +2827,35 @@ ol {
     font-size: 22px;
   }
 }
+
+/* Results: "Completed" label beside the check, and nav that wraps on phones */
+.wizard__completed {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  margin-bottom: var(--s4);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--success);
+}
+.wizard__completed .form-result__icon {
+  margin: 0;
+}
+.wizard__nav--results {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+@media (max-width: 599px) {
+  .wizard__nav--results {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--s3);
+  }
+  .wizard__nav--results .btn {
+    width: 100%;
+    white-space: normal;
+  }
+  .wizard__nav--results .link-button {
+    align-self: center;
+  }
+}

@@ -86,6 +86,17 @@ const CHOICES: Partial<Record<StepId, Option[]>> = {
   ],
 };
 
+/** Formats as the visitor types: digits only (a leading US 1 is dropped), max 10, shown as (555) 555-0123. */
+function formatPhone(raw: string): string {
+  let d = raw.replace(/\D/g, "");
+  if (d.length > 10 && d.startsWith("1")) d = d.slice(1);
+  d = d.slice(0, 10);
+  if (d.length === 0) return "";
+  if (d.length < 4) return `(${d}`;
+  if (d.length < 7) return `(${d.slice(0, 3)}) ${d.slice(3)}`;
+  return `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}`;
+}
+
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 // ---------- Small building blocks ----------
@@ -273,7 +284,7 @@ export function DetailsWizard() {
     if (!answers.email?.trim()) e.email = "Enter your email address.";
     else if (!EMAIL.test(answers.email.trim())) e.email = "Check your email address, for example name@example.com.";
     const digits = (answers.phone ?? "").replace(/\D/g, "");
-    if (digits && digits.length !== 10) e.phone = "Enter a 10-digit US phone number, or leave it blank.";
+    if (digits && digits.length !== 10) e.phone = "Enter all 10 digits, like (555) 555-0123, or leave it blank.";
     if (!answers.consent) e.consent = "Please confirm so we can share your details with insurers or agents.";
     setError(e);
     return Object.keys(e).length === 0;
@@ -463,8 +474,8 @@ export function DetailsWizard() {
           <Field id={`${uid}-email`} label="Email" error={error.email}>
             <input id={`${uid}-email`} type="email" className={`input input--text${error.email ? " input--error" : ""}`} autoComplete="email" inputMode="email" value={answers.email ?? ""} onChange={(e) => update({ email: e.target.value })} aria-invalid={!!error.email} aria-describedby={describedBy(`${uid}-email`, undefined, error.email)} disabled={submitting} />
           </Field>
-          <Field id={`${uid}-phone`} label="Phone" optional error={error.phone}>
-            <input id={`${uid}-phone`} type="tel" className={`input input--text${error.phone ? " input--error" : ""}`} autoComplete="tel-national" inputMode="tel" value={answers.phone ?? ""} onChange={(e) => update({ phone: e.target.value })} aria-invalid={!!error.phone} aria-describedby={describedBy(`${uid}-phone`, undefined, error.phone)} disabled={submitting} />
+          <Field id={`${uid}-phone`} label="Phone" optional hint="10-digit US number, for example (555) 555-0123" error={error.phone}>
+            <input id={`${uid}-phone`} type="tel" className={`input input--text${error.phone ? " input--error" : ""}`} autoComplete="tel-national" inputMode="tel" maxLength={14} placeholder="(555) 555-0123" value={answers.phone ?? ""} onChange={(e) => update({ phone: formatPhone(e.target.value) })} aria-invalid={!!error.phone} aria-describedby={describedBy(`${uid}-phone`, "hint", error.phone)} disabled={submitting} />
           </Field>
           <div className="field field--full">
             <label className={`check${error.consent ? " check--error" : ""}`}>
@@ -571,9 +582,12 @@ function Results({
   return (
     <div className="wizard wizard--results">
       <FlowProgress fills={progressFills("done")} current={FLOW_SECTIONS.length - 1} />
-      <div className="form-result__icon" aria-hidden="true">
-        <Icons.check />
-      </div>
+      <p className="wizard__completed">
+        <span className="form-result__icon" aria-hidden="true">
+          <Icons.check />
+        </span>
+        Completed
+      </p>
       <h1 className="wizard__title" ref={headingRef} tabIndex={-1}>
         Here’s how to compare your options
       </h1>

@@ -5,6 +5,16 @@ Detailed write-ups for each revision live in the process document ("ClearLane Au
 
 Live site: https://alexd-ux.github.io/ClearLane-Auto/
 
+## Revision 21 — Mobile results and phone formatting (Dec 3, 2026)
+
+- **What changed:** The results screen shows "Completed" in green beside the checkmark. The results buttons stack on
+  phones, so "Start a new comparison" no longer runs off the screen. The phone field formats as you type to
+  (555) 555-0123, keeps digits only (max 10, a leading US "1" is dropped), opens the phone keypad, shows a format hint,
+  and explains any error ("Enter all 10 digits, like (555) 555-0123, or leave it blank.").
+- **Optimizes:** Clarity on completion, mobile usability, valid lead data.
+- **Why:** The checkmark alone didn't say what happened; the results buttons were forced onto one line and overflowed;
+  the phone field accepted any text.
+
 ## Revision 20 — Exit goes to the compare page (Dec 2, 2026)
 
 - **What changed:** The form header's "Exit" button returns to the compare landing page (`/compare/age/`), keeping
