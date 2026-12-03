@@ -5,6 +5,13 @@ Detailed write-ups for each revision live in the process document ("ClearLane Au
 
 Live site: https://alexd-ux.github.io/ClearLane-Auto/
 
+## Revision 18 — Full brief re-check (Dec 2, 2026)
+
+- **What changed:** Re-ran every brief requirement as 30 automated checks against the current build; all pass. README
+  verification notes and the age-flow section updated (photos, final-CTA age tiles, re-check date).
+- **Optimizes:** Submission confidence.
+- **Why:** Many changes since the last check; the README must describe the site as it is.
+
 ## Revision 17 — Comparison angles and FAQ (Dec 2, 2026)
 
 - **What changed:** The homepage "Why compare?" section is now headed "Same driver, same car, different prices." with
