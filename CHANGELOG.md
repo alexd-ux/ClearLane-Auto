@@ -8,7 +8,8 @@ Live site: https://alexd-ux.github.io/ClearLane-Auto/
 
 - **What changed:** Screenshots now show inline in the README; the live link and changelog sit as a list at the top;
   the project structure lists every current file; the time-callout wording and verification notes match the site;
-  Node requirement set to 20.9+ (Next.js 16's minimum).
+  Node requirement set to 20.9+ (Next.js 16's minimum); conversion change 2 reworded (the progress bar starts after
+  ZIP); screenshots re-taken.
 - **Optimizes:** Reviewer experience.
 - **Why:** A fresh-clone check found the README accurate to run but partly behind the latest revisions.
 
